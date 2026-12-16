@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "Moorish Concierge",
+    "slug": "moorish-concierge",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.moorishconcierge.mobile",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand.png",
+        "backgroundColor": "#FFFAF6"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.moorishconcierge.mobile",
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/brand.png"
+    },
+    "scheme": "moorish",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "@react-native-community/datetimepicker",
+      "expo-video",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand.png",
+          "imageWidth": 120,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFAF6"
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "34f96332-fdaf-4015-80e1-da20f7675ce6"
+      }
+    },
+    "owner": "taouben"
+  }
+}

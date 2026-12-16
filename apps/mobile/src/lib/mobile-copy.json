@@ -1,0 +1,74 @@
+{
+  "en": {
+    "googleContinue": "Continue with Google",
+    "googleUnavailableTitle": "Google sign-in",
+    "googleExpoGoNotice": "You are using Expo Go, the preview app. It does not include Google sign-in, for either login or signup. Use email and password here; Google requires an installed Moorish Concierge build.",
+    "googleSetupNotice": "Google sign-in is not ready in this app yet. Please use email and password for now.",
+    "clearSearch": "Clear search",
+    "tripContinue": "Continue",
+    "tripReview": "Review my trip",
+    "tripDetails": "Your details",
+    "tripDetailsHint": "Where can our team reach you about this trip?",
+    "tripItemCount": "{count} selected"
+  },
+  "fr": {
+    "googleContinue": "Continuer avec Google",
+    "googleUnavailableTitle": "Connexion Google",
+    "googleExpoGoNotice": "Vous utilisez Expo Go, l’application d’aperçu. Elle ne prend pas en charge la connexion ou l’inscription Google. Utilisez votre e-mail et votre mot de passe ici ; Google nécessite une version installée de Moorish Concierge.",
+    "googleSetupNotice": "La connexion Google n’est pas encore prête. Utilisez votre e-mail et mot de passe pour le moment.",
+    "clearSearch": "Effacer la recherche",
+    "tripContinue": "Continuer",
+    "tripReview": "Revoir mon séjour",
+    "tripDetails": "Vos coordonnées",
+    "tripDetailsHint": "Comment notre équipe peut-elle vous contacter pour ce séjour ?",
+    "tripItemCount": "{count} sélection(s)"
+  },
+  "es": {
+    "googleContinue": "Continuar con Google",
+    "googleUnavailableTitle": "Acceso con Google",
+    "googleExpoGoNotice": "Estás usando Expo Go, la app de vista previa. No incluye Google para iniciar sesión ni registrarse. Usa correo y contraseña aquí; Google requiere una versión instalada de Moorish Concierge.",
+    "googleSetupNotice": "El acceso con Google aún no está listo. Utiliza correo y contraseña por ahora.",
+    "clearSearch": "Borrar búsqueda",
+    "tripContinue": "Continuar",
+    "tripReview": "Revisar mi viaje",
+    "tripDetails": "Tus datos",
+    "tripDetailsHint": "¿Cómo puede nuestro equipo contactarte sobre este viaje?",
+    "tripItemCount": "{count} seleccionado(s)"
+  },
+  "pt": {
+    "googleContinue": "Continuar com o Google",
+    "googleUnavailableTitle": "Iniciar sessão com Google",
+    "googleExpoGoNotice": "Está a usar o Expo Go, a aplicação de pré-visualização. Não inclui o acesso nem o registo com Google. Use e-mail e palavra-passe aqui; o Google requer uma versão instalada da Moorish Concierge.",
+    "googleSetupNotice": "O acesso com Google ainda não está pronto. Use e-mail e palavra-passe por enquanto.",
+    "clearSearch": "Limpar pesquisa",
+    "tripContinue": "Continuar",
+    "tripReview": "Rever a minha viagem",
+    "tripDetails": "Os seus dados",
+    "tripDetailsHint": "Como pode a nossa equipa contactá-lo sobre esta viagem?",
+    "tripItemCount": "{count} selecionado(s)"
+  },
+  "it": {
+    "googleContinue": "Continua con Google",
+    "googleUnavailableTitle": "Accedi con Google",
+    "googleExpoGoNotice": "Stai usando Expo Go, l’app di anteprima. Non include Google per l’accesso o la registrazione. Usa e-mail e password qui; Google richiede una versione installata di Moorish Concierge.",
+    "googleSetupNotice": "L’accesso con Google non è ancora pronto. Usa e-mail e password per ora.",
+    "clearSearch": "Cancella ricerca",
+    "tripContinue": "Continua",
+    "tripReview": "Rivedi il mio viaggio",
+    "tripDetails": "I tuoi dati",
+    "tripDetailsHint": "Come può il nostro team contattarti per questo viaggio?",
+    "tripItemCount": "{count} selezionati"
+  },
+  "de": {
+    "googleContinue": "Mit Google fortfahren",
+    "googleUnavailableTitle": "Google-Anmeldung",
+    "googleExpoGoNotice": "Sie verwenden Expo Go, die Vorschau-App. Sie enthält keine Google-Anmeldung oder Registrierung. Nutzen Sie hier E-Mail und Passwort; Google erfordert einen installierten Build von Moorish Concierge.",
+    "googleSetupNotice": "Die Google-Anmeldung ist noch nicht eingerichtet. Bitte verwenden Sie vorerst E-Mail und Passwort.",
+    "clearSearch": "Suche löschen",
+    "tripContinue": "Weiter",
+    "tripReview": "Meine Reise prüfen",
+    "tripDetails": "Ihre Kontaktdaten",
+    "tripDetailsHint": "Wie kann unser Team Sie zu dieser Reise erreichen?",
+    "tripItemCount": "{count} ausgewählt"
+  }
+}

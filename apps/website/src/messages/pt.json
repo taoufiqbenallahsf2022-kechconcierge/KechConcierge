@@ -98,7 +98,7 @@
   "hero": {
     "eyebrow": "Serviços de concierge em Marraquexe",
     "title": "A sua estadia em Marraquexe, experiências, transporte e conforto num só lugar.",
-    "description": "A Moorish Concierge ajuda os viajantes a encontrar villas, apartamentos, excursões, transporte, experiências de SPA, restaurantes e apoio local na Cidade Vermelha.",
+    "description": "A Moorish Concierge ajuda os viajantes a encontrar villas, apartamentos, excursões, transporte, restaurantes e apoio local na Cidade Vermelha.",
     "exploreVillas": "Explorar villas",
     "viewServices": "Ver serviços",
     "startingFrom": "A partir de",
@@ -110,7 +110,7 @@
     "curatedStaysTitle": "Estadias selecionadas",
     "curatedStaysDescription": "Villas e apartamentos selecionados pelo conforto, localização e experiência dos hóspedes.",
     "localExperiencesTitle": "Experiências locais",
-    "localExperiencesDescription": "Atividades, transporte, SPA, restaurantes e serviços personalizados em Marraquexe.",
+    "localExperiencesDescription": "Atividades, transporte, restaurantes e serviços personalizados em Marraquexe.",
     "easyContactTitle": "Contacto fácil",
     "easyContactDescription": "WhatsApp, formulário de contacto ou uma página de chat dedicada para entrar em contacto."
   },
@@ -120,11 +120,9 @@
     "activitiesLabel": "Experiências",
     "activitiesDescription": "Quads, passeios de camelo, excursões ao deserto, visitas guiadas, balão de ar quente e experiências locais.",
     "swimmingPoolsLabel": "Clubes de praia",
-    "swimmingPoolsDescription": "Piscinas privadas, clubes de piscina, passes diários, relaxamento de luxo e experiências familiares.",
+    "swimmingPoolsDescription": "Descubra os clubes de praia de Marraquexe com passes diários, cabanas privadas e opções para famílias.",
     "transportationLabel": "Transporte",
     "transportationDescription": "Carros privados, veículos de luxo, carrinhas e transfers de grupo com motoristas confiáveis.",
-    "spaLabel": "SPA",
-    "spaDescription": "Hammam, massagens, beleza e experiências de bem-estar.",
     "restaurantsLabel": "Restaurantes e rooftops",
     "restaurantsDescription": "Restaurantes marroquinos e internacionais selecionados para noites memoráveis.",
     "viewAll": "Ver tudo",
@@ -192,7 +190,7 @@
   "contactPage": {
     "eyebrow": "Contacto",
     "title": "Diga-nos do que precisa.",
-    "description": "Peça uma villa, atividade, transfer, SPA, restaurante ou um plano completo em Marraquexe.",
+    "description": "Peça uma villa, atividade, transfer, restaurante ou um plano completo em Marraquexe.",
     "otherOptions": "Outras opções de contacto",
     "whatsapp": "WhatsApp",
     "emailLabel": "E-mail",
@@ -272,7 +270,7 @@
   "servicesPage": {
     "eyebrow": "Serviços",
     "title": "Tudo o que precisa para a sua estadia em Marraquexe.",
-    "description": "Descubra villas, transporte, atividades, piscinas, restaurantes e opções de bem-estar.",
+    "description": "Descubra villas, transporte, atividades, clubes de praia, restaurantes e opções de bem-estar.",
     "viewOptions": "Ver opções",
     "categories": {
       "villa": {
@@ -285,7 +283,7 @@
       },
       "swimmingpool": {
         "label": "Clubes de praia",
-        "description": "Acesso a piscinas e dias de descanso em locais selecionados de Marraquexe."
+        "description": "Passe o dia num dos clubes de praia que selecionámos em Marraquexe."
       },
       "activity": {
         "label": "Experiências",
@@ -294,10 +292,6 @@
       "restaurant": {
         "label": "Restaurantes e rooftops",
         "description": "Restaurantes, rooftops e opções gastronómicas para diferentes momentos e preferências."
-      },
-      "spa": {
-        "label": "Spa",
-        "description": "Hammams, massagens e tratamentos de bem-estar em Marraquexe."
       }
     }
   },
@@ -315,7 +309,7 @@
     "storyEyebrow": "Quem somos",
     "storyTitle": "Mais do que uma lista de locais. Uma forma segura de entrar em Marraquexe.",
     "storyParagraph1": "Marraquexe oferece uma variedade extraordinária de locais, pessoas e experiências. Também pode ser difícil perceber quais opções são realmente adequadas, fiáveis ou merecem o seu tempo. A Moorish Concierge foi criada para simplificar essas escolhas.",
-    "storyParagraph2": "O serviço reúne estadias privadas, transportes, restaurantes, piscinas, atividades, excursões, bem-estar e vida noturna numa experiência cuidadosamente organizada. Os hóspedes podem pedir apenas um serviço ou receber apoio no planeamento de várias partes da estadia.",
+    "storyParagraph2": "O serviço reúne estadias privadas, transportes, restaurantes, clubes de praia, atividades, excursões, bem-estar e vida noturna numa experiência cuidadosamente organizada. Os hóspedes podem pedir apenas um serviço ou receber apoio no planeamento de várias partes da estadia.",
     "storyParagraph3": "O objetivo não é oferecer o maior catálogo possível. É fornecer recomendações claras, apoio fiável e opções que correspondam verdadeiramente ao tamanho do grupo, orçamento, interesses e estilo de cada hóspede.",
     "servicesEyebrow": "O que organizamos",
     "servicesTitle": "As partes essenciais de uma estadia em Marraquexe, geridas com cuidado.",
@@ -334,7 +328,7 @@
         "description": "Deserto, visitas culturais, atividades ao ar livre e experiências perto de Marraquexe."
       },
       "pools": {
-        "title": "Piscinas",
+        "title": "Clubes de praia",
         "description": "Locais selecionados para dias de descanso, almoços e momentos tranquilos."
       },
       "dining": {
@@ -344,10 +338,6 @@
       "nightlife": {
         "title": "Vida noturna",
         "description": "Lounges, clubes e recomendações para a noite, com apoio nas reservas."
-      },
-      "wellness": {
-        "title": "Bem-estar",
-        "description": "Spas, hammams, massagens e tratamentos relaxantes em locais de confiança."
       },
       "concierge": {
         "title": "Apoio de concierge",
@@ -391,7 +381,7 @@
       "service": {
         "title": "1. Natureza do serviço",
         "paragraphs": [
-          "A Moorish Concierge fornece informações turísticas, recomendações, assistência e serviços de coordenação em Marraquexe. Consoante o pedido, podemos ajudar os viajantes a identificar e contactar alojamentos, motoristas, restaurantes, spas, organizadores de atividades e outros parceiros.",
+          "A Moorish Concierge fornece informações turísticas, recomendações, assistência e serviços de coordenação em Marraquexe. Consoante o pedido, podemos ajudar os viajantes a identificar e contactar alojamentos, motoristas, restaurantes, organizadores de atividades e outros parceiros.",
           "Salvo indicação expressa em contrário por escrito, a Moorish Concierge não possui nem opera diretamente as propriedades, veículos, restaurantes ou atividades apresentados na plataforma."
         ]
       },

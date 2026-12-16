@@ -1,0 +1,22 @@
+# EAS starts at the Git root. Only ship the standalone mobile app.
+/*
+!/apps
+/apps/*
+!/apps/mobile
+/apps/mobile/*
+!/apps/mobile/assets
+!/apps/mobile/src
+!/apps/mobile/app.json
+!/apps/mobile/app.config.ts
+!/apps/mobile/eas.json
+!/apps/mobile/package.json
+!/apps/mobile/package-lock.json
+!/apps/mobile/tsconfig.json
+.git
+node_modules
+.env*
+*.jks
+*.keystore
+*.pem
+*.key
+credentials.json

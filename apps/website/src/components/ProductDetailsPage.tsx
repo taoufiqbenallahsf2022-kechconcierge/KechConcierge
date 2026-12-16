@@ -163,7 +163,7 @@ function getCategoryLabel(
       return dictionary.categories.restaurantsLabel;
 
     case "spa":
-      return dictionary.categories.spaLabel;
+      return "";
   }
 }
 

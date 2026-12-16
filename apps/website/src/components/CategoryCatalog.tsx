@@ -108,9 +108,9 @@ function getCategoryText(
 
     case "spa":
       return {
-        label: dictionary.categories.spaLabel,
+        label: "",
         description:
-          dictionary.categories.spaDescription,
+          "",
       };
   }
 }
