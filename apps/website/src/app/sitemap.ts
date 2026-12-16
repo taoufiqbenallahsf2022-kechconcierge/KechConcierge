@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { guideIds, guidePath } from "@/lib/guides";
 import { planIds, planPath } from "@/lib/plans";
 import { connection } from "next/server";
 import { supportedLocales as languages } from "@/lib/catalog-api";
@@ -6,7 +7,7 @@ import { publicCategories } from "@/lib/public-catalog";
 import { getProductRoutes } from "@/lib/product-index.server";
 import { languageAlternates, localizedUrl } from "@/lib/seo-paths";
 
-const routes = ["/", "/about", "/services", "/contact", "/terms", ...planIds.map(planPath), ...publicCategories.map(p => `/${p.category}`)];
+const routes = ["/", "/about", "/services", "/contact", "/terms", "/blog", ...guideIds.map(guidePath), ...planIds.map(planPath), ...publicCategories.map(p => `/${p.category}`)];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Resolve the API at runtime, including when it isn't reachable during a build.

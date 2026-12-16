@@ -25,12 +25,22 @@ const visible = html => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 test("Production HTML contains public content and crawlable links across languages and product types", { timeout: 120000 }, async () => {
+  let offline = false;
   const counts = new Map();
   const api = createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");
     counts.set(req.url, (counts.get(req.url) || 0) + 1);
     const language = (url.searchParams.get("lang") || "en").toUpperCase();
     const send = (data, status = 200) => { res.writeHead(status, { "Content-Type": "application/json" }); res.end(JSON.stringify(data)); };
+    if (offline) return send({}, 503);
+    if (url.pathname === "/api/products/details/marrakech-beachclub-cafedelmar") {
+      const uniqueCode = "marrakech-beachclub-cafedelmar";
+      return send({ ...product("SWIMMINGPOOL", language), uniqueCode, plans: [
+        { id: "special", uniqueCode: uniqueCode + "9", title: "Fixture special", pricingUnit: "PER_TABLE", salePrice: 1, currency: "€" },
+        { id: "entry", uniqueCode: uniqueCode + "7", title: "Fixture admission", pricingUnit: "PER_PERSON", salePrice: 35, currency: "€" },
+        { id: "bed", uniqueCode: uniqueCode + "3", title: "Fixture daybed", pricingUnit: "PER_TABLE", salePrice: 170, currency: "€" },
+      ] });
+    }
     if (url.pathname === "/api/website-configuration/hero") return send({ heroSlides: [{ id: "fixture-hero", mediaType: "IMAGE", mediaUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c", title: `SSR ${language} homepage heading`, description: `Homepage description ${language}`, eyebrow: "Marrakech", buttonLabel: "Explore villas", buttonUrl: "/villas", altText: "Villa", isActive: true }], settings: { durationMs: 7000, transitionMs: 1000 } });
     if (url.pathname === "/api/products/seo-index") return send([
       ...legacy.map(([type, uniqueCode]) => ({ type, uniqueCode, updatedAt: "2026-01-01" })),
@@ -62,6 +72,7 @@ test("Production HTML contains public content and crawlable links across languag
       const prefix = language === "en" ? "" : `/${language}`;
       const homeResponse = await fetch(`${base}${prefix || "/"}`);
       const home = visible(await homeResponse.text());
+      assert.ok(home.includes('href="' + prefix + '/blog"'));
       assert.equal(home.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1], `SSR ${language.toUpperCase()} homepage heading`, `${homeResponse.url} initial heading; API requests: ${JSON.stringify([...counts.keys()])}`);
       for (const type of Object.keys(categories).filter(type => !hiddenTypes.has(type))) {
         assert.ok(home.includes(`SSR ${language.toUpperCase()} ${type} page 1`));
@@ -143,10 +154,62 @@ test("Production HTML contains public content and crawlable links across languag
       }
     }
     assert.equal(headings.size, 42);
+    const articles = urls.filter(url => url.includes("/blog/"));
+    assert.equal(articles.length, 24);
+    const headlines = new Set();
+    for (const language of ["en", "fr", "es", "it", "de", "pt"]) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      const path = prefix + "/blog";
+      assert.ok(urls.includes("https://moorishconcierge.com" + path));
+      const index = await fetch(base + path);
+      assert.equal(index.status, 200);
+      const hub = visible(await index.text());
+      const localized = articles.filter(url => new URL(url).pathname.startsWith(path + "/"));
+      assert.equal(localized.length, 4);
+      for (const url of localized) {
+        const articlePath = new URL(url).pathname;
+        assert.ok(hub.includes('href="' + articlePath + '"'), articlePath);
+        const res = await fetch(base + articlePath, { redirect: "manual" });
+        assert.equal(res.status, 200, articlePath);
+        const html = await res.text();
+        const body = visible(html);
+        assert.ok(body.includes('rel="canonical" href="' + url + '"'), articlePath);
+        assert.equal((body.match(/hreflang="/gi) || []).length, 7);
+        assert.equal((body.match(/<h1\b/g) || []).length, 1);
+        assert.equal((body.match(/id="section-/g) || []).length, 4);
+        assert.ok(!body.includes("noindex"));
+        assert.ok(body.includes('href="' + prefix + '/chat?guide='), articlePath);
+        assert.ok(body.includes('href="' + prefix + '/services/'), articlePath);
+        assert.ok(body.includes('href="' + path + '"'));
+        const data = Array.from(html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs), m => JSON.parse(m[1]));
+        const post = data.find(item => item["@type"] === "BlogPosting");
+        assert.equal(post.url, url);
+        assert.equal(post.inLanguage, language);
+        assert.ok(body.includes(post.headline), articlePath);
+        assert.ok(data.some(item => item["@type"] === "BreadcrumbList"));
+        headlines.add(post.headline);
+        if (articlePath.endsWith("club-prices")) {
+          assert.ok(body.includes("Fixture admission") && body.includes("Fixture daybed"));
+          assert.ok(!body.includes("Fixture special"));
+        }
+      }
+    }
+    assert.equal(headlines.size, 24);
+    assert.equal((await fetch(base + "/fr/blog/unlisted")).status, 404);
+    offline = true;
+    const fallback = await fetch(base + "/blog/marrakech-beach-club-prices");
+    assert.equal(fallback.status, 200);
+    const text = visible(await fallback.text());
+    assert.ok(text.includes("Separate credit from rental") && text.includes('href="/beachclubs"'));
+    assert.ok(!text.includes("Fixture admission") && !text.includes("Fixture daybed"));
+    offline = false;
     const draft = async path => {
       const html = visible(await fetch(base + path).then(r => r.text()));
       return html.match(/<textarea[^>]*>(.*?)<\/textarea>/)?.[1];
     };
+    assert.match(await draft("/fr/chat?guide=trips"), /excursion au départ/);
+    assert.equal(await draft("/chat?guide=unknown"), "");
+    assert.equal(await draft("/chat/fixture?guide=trips"), "");
     assert.match(await draft("/fr/chat?plan=itinerary&days=5"), /5 jours/);
     assert.match(await draft("/chat?plan=airport"), /Menara/);
     assert.equal(await draft("/chat?plan=unknown"), "");

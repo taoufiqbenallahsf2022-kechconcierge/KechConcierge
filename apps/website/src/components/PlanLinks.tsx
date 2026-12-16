@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Car, ConciergeBell, House, Music, PartyPopper, Sun } from "lucide-react";
-import type { Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { getPlanCopy } from "@/lib/plan-copy.server";
 import { planIds, planPath, type PlanId } from "@/lib/plans";
 import { localizedPath } from "@/lib/seo-paths";
@@ -14,6 +14,9 @@ export default function PlanLinks({ locale, current }: { locale: Locale; current
       <div>
         <p className="text-xs font-black uppercase tracking-[0.18em] text-orange-700">{copy.eyebrow}</p>
         <h2 className="mt-3 text-3xl font-black text-zinc-950">{current ? copy.more : copy.heading}</h2>
+        <Link href={localizedPath(locale, "/blog")} className="mt-5 inline-flex items-center gap-2 font-bold text-orange-700 hover:underline">
+          {getDictionary(locale).footer.guides}<ArrowUpRight size={17} aria-hidden />
+        </Link>
       </div>
       <div className="grid gap-x-8 sm:grid-cols-2">
         {planIds.filter(id => id !== current).map(id => {

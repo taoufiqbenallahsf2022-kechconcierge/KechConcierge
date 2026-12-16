@@ -4,6 +4,8 @@ import { interactionHeaders, trackInteraction } from "@/lib/interactions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bot, History, MessageSquarePlus, Send, X } from "lucide-react";
 import { CecileAvatar } from "@/components/chat/CecileAvatar";
+import { guideIds } from "@/lib/guides";
+import guideDrafts from "@/content/guides/drafts.json";
 import { planIds } from "@/lib/plans";
 import drafts from "@/content/plans/drafts.json";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -62,8 +64,11 @@ export default function ChatPage() {
   const [activeChat, setActiveChat] = useState<Chat | null>(null);
   const params = useSearchParams();
   const [message, setMessage] = useState(() => {
+    if (routeChatId) return "";
+    const guide = guideIds.find(id => id === params.get("guide"));
+    if (guide) return guideDrafts[locale][guide];
     const plan = planIds.find(id => id === params.get("plan"));
-    if (routeChatId || !plan) return "";
+    if (!plan) return "";
     const days = params.get("days");
     return drafts[locale][plan].replace("{days}", days === "3" || days === "5" ? days : "7");
   });

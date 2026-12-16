@@ -1,0 +1,116 @@
+{
+  "title": "Marrakech travel guides",
+  "intro": "Make the most of your time in Marrakech, from choosing a neighbourhood to deciding where to spend your one free afternoon.",
+  "read": "Read the guide",
+  "contents": "In this guide",
+  "tip": "Our tip",
+  "more": "Keep reading",
+  "plan": "Plan your stay",
+  "example": "Price example",
+  "person": "per person",
+  "table": "per table",
+  "note": "Check the price for your date, the number of guests covered and what is included before booking.",
+  "sources": "Sources",
+  "articles": {
+    "trips": {
+      "category": "Day trips",
+      "title": "Which day trip from Marrakech suits you?",
+      "intro": "Compare Agafay, Ourika, Imlil and Essaouira by how much you want to walk, when you can leave and what you want to do once you arrive.",
+      "photo": "Agafay",
+      "sections": [
+        {
+          "title": "Agafay for a late start",
+          "text": "Keep the morning for the souks and head out for the last light over Agafay’s stony hills. Expect open views and changing colours. If your dream photo involves tall sand dunes, look at a longer trip to Merzouga. For a short visit, decide whether you want a drink at sunset or dinner afterwards before agreeing on the return journey."
+        },
+        {
+          "title": "Ourika for a long lunch",
+          "text": "A riverside lunch can be the whole point of the outing. If half the family wants to walk towards the waterfalls at Setti Fatma, ask where the walk begins and whether everyone can meet back at the same restaurant. Agree on a time to regroup before you split up."
+        },
+        {
+          "title": "Imlil for a mountain walk",
+          "text": "Choose Imlil when the walk itself is the highlight. Two routes of the same length can feel very different in the High Atlas. Ask for the total climb, walking time and a shorter option. Send those details to the least experienced walker before choosing together."
+        },
+        {
+          "title": "Essaouira for a change of scenery",
+          "text": "Give the Atlantic coast a full day. Start at the port, walk along the ramparts and leave the afternoon for the lanes of the medina. If you have a dinner reservation back in Marrakech, work backwards from it and see how much time you’ll actually have by the sea."
+        }
+      ],
+      "tip": "If you have just one free day, ask everyone to finish the sentence “I’d be disappointed if we missed …” before comparing excursions."
+    },
+    "areas": {
+      "category": "Neighbourhoods",
+      "title": "Where to stay in Marrakech on a first visit",
+      "intro": "Choose between the Medina, Guéliz, Hivernage and the Palmeraie by picturing your first morning and the journey home after dinner.",
+      "photo": "Villa Terracotta",
+      "sections": [
+        {
+          "title": "The Medina for early walks",
+          "text": "If you want to explore the souks before breakfast, start with a riad in the old city. A pin near Jemaa el-Fna tells you little about the last few turns through the lanes. Ask the host for the walking route from the closest place a car can stop, especially if you have luggage or a pushchair."
+        },
+        {
+          "title": "Guéliz for cafés and independent plans",
+          "text": "A group that rarely agrees on a starting time can do well here. Choose a café near your accommodation as a meeting point. Early risers can browse shops or galleries while the rest have breakfast. Set aside a separate stretch of the day for the Medina."
+        },
+        {
+          "title": "Hivernage for evenings out",
+          "text": "If dinner and music shape your plans, mark the venues first. A table at Comptoir Darna and a rooftop evening at Nobu give you two points to check against your hotel. Ask which rooms face away from late-night music if you want a quiet start the next morning."
+        },
+        {
+          "title": "The Palmeraie for time together",
+          "text": "A villa makes sense when the group will actually enjoy mornings at home, long lunches and afternoons by the pool. Put a return trip to town in the budget for each evening out. If guests want to leave at different times, price two vehicles as well."
+        }
+      ],
+      "tip": "Compare two addresses against the same three journeys. Try the airport with bags, a morning in the souks and the return after your latest dinner."
+    },
+    "clubs": {
+      "category": "Beach clubs",
+      "title": "Marrakech beach club prices and day passes explained",
+      "intro": "How to compare entry, daybeds and minimum spend for a day by the pool, with a simple way to split the cost among friends.",
+      "photo": "Café del Mar Marrakech",
+      "sections": [
+        {
+          "title": "Start with the unit on the price",
+          "text": "A day pass usually quotes one guest. A daybed can be listed as one table even if several people share it. For four friends, multiply the individual pass by four. Compare it with the bed only after you know whether it covers four admissions or whether entry is extra."
+        },
+        {
+          "title": "Separate credit from rental",
+          "text": "Ask how much of the payment can go towards food and drinks. A rental fee buys the space. A minimum spend sets a floor for the bill on eligible items. Ask whether a deposit comes off that bill and whether a service charge is added separately."
+        },
+        {
+          "title": "Work through one group example",
+          "text": "Imagine a table with a €200 minimum spend for four. If the group orders €160 in eligible items, the minimum still works out to €50 each. If you order €260, allow €65 each. That example assumes an even split and excludes any separate entry, transport or service fees."
+        },
+        {
+          "title": "Choose your spot before paying",
+          "text": "For lunch and conversation, ask where the speakers are and how much shade the bed gets in the afternoon. For a party, check the programme for your date. Ask how long the venue holds the bed if one car arrives late."
+        }
+      ],
+      "tip": "Ask for a written total for your exact group, including entry, any credit, towels and the return ride. It makes splitting the bill much easier."
+    },
+    "dinner": {
+      "category": "Restaurants",
+      "title": "Rooftop or dinner show in Marrakech?",
+      "intro": "Compare sunset at Nobu with a dinner show at Comptoir Darna or Nouba. Pick a table and a time that suit the people you’re bringing.",
+      "photo": "Nobu Marrakech",
+      "sections": [
+        {
+          "title": "For sunset, book the right space",
+          "text": "At Nobu Marrakech, specify the Rooftop Garden when you ask for a table. Check the sunset time for your date and leave enough time to settle in before the light changes. Ask which seats have a view and where dinner moves if the terrace closes."
+        },
+        {
+          "title": "For a show, check the seating time",
+          "text": "Comptoir Darna in Hivernage and Nouba in Agdal are two places to consider. Ask what happens during your particular seating. If the performance is the reason you chose the restaurant, find out when it begins, how long you can keep the table and whether everyone can see the stage."
+        },
+        {
+          "title": "For a birthday, plan the quiet minutes",
+          "text": "A long table next to a speaker makes a toast difficult. Ask for a table shape that lets guests talk and a gap between performances for the cake. Check the cake policy before buying one and mention any dietary requirements when requesting the menu."
+        },
+        {
+          "title": "If you want both, start with drinks",
+          "text": "Try a rooftop drink followed by a single dinner reservation. Check whether drinks alone are possible, then leave time to pay, find your driver and cross town. If the first venue requires dinner too, put the two experiences on separate evenings."
+        }
+      ],
+      "tip": "Send the restaurant one clear priority, such as “We’re six friends and would love to see the show from our table.” It gives the team something specific to check."
+    }
+  }
+}

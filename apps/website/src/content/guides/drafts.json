@@ -1,0 +1,38 @@
+{
+  "en": {
+    "trips": "Can you help me choose a day trip from Marrakech for my group?",
+    "areas": "Could you help me choose an area to stay in Marrakech?",
+    "clubs": "Can you help me compare beach club passes for my group in Marrakech?",
+    "dinner": "Could you help me choose between a Marrakech rooftop and a dinner show?"
+  },
+  "fr": {
+    "trips": "Pouvez-vous nous aider à choisir une excursion au départ de Marrakech ?",
+    "areas": "Pouvez-vous m’aider à choisir un quartier où loger à Marrakech ?",
+    "clubs": "Pouvez-vous nous aider à comparer les pass des beach clubs à Marrakech ?",
+    "dinner": "Pouvez-vous m’aider à choisir entre un rooftop et un dîner-spectacle à Marrakech ?"
+  },
+  "es": {
+    "trips": "¿Nos ayudas a elegir una excursión desde Marrakech?",
+    "areas": "¿Me ayudas a elegir una zona para alojarme en Marrakech?",
+    "clubs": "¿Nos ayudas a comparar pases de día en los beach clubs de Marrakech?",
+    "dinner": "¿Me ayudas a elegir entre una terraza y una cena con espectáculo en Marrakech?"
+  },
+  "it": {
+    "trips": "Ci aiuti a scegliere un’escursione da Marrakech?",
+    "areas": "Mi aiuti a scegliere la zona dove dormire a Marrakech?",
+    "clubs": "Ci aiuti a confrontare i pass dei beach club a Marrakech?",
+    "dinner": "Mi aiuti a scegliere tra un rooftop e una cena con spettacolo a Marrakech?"
+  },
+  "pt": {
+    "trips": "Pode ajudar o nosso grupo a escolher uma excursão a partir de Marraquexe?",
+    "areas": "Pode ajudar-me a escolher onde ficar em Marraquexe?",
+    "clubs": "Pode ajudar-nos a comparar os passes dos beach clubs de Marraquexe?",
+    "dinner": "Pode ajudar-me a escolher entre um terraço e um jantar com espetáculo em Marraquexe?"
+  },
+  "de": {
+    "trips": "Können Sie uns bei der Wahl eines Tagesausflugs ab Marrakesch helfen?",
+    "areas": "Können Sie mir helfen, ein passendes Viertel in Marrakesch zu finden?",
+    "clubs": "Können Sie uns helfen, die Tagesangebote der Beachclubs in Marrakesch zu vergleichen?",
+    "dinner": "Können Sie mir bei der Wahl zwischen Dachterrasse und Dinnershow in Marrakesch helfen?"
+  }
+}
