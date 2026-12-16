@@ -25,11 +25,11 @@ export function invitationTopic(pathname: string): InvitationTopic | null {
   const category = path.split("/").filter(Boolean)[0] ?? "";
   if (category === "blog") {
     const guide = guideBySlug(path.split("/")[2]);
-    return guide ? guides[guide].topic : path === "/blog" ? "general" : null;
+    return guide ? guides[guide].topic as InvitationTopic : path === "/blog" ? "general" : null;
   }
   if (category === "services") {
     const plan = planBySlug(path.split("/")[2]);
-    if (plan) return plans[plan].topic;
+    if (plan) return plans[plan].topic as InvitationTopic;
   }
   if (["", "services", "about"].includes(category)) return "general";
   if (["villas", "beachclubs", "nightclubs", "transportation", "restaurants"].includes(category)) return category as InvitationTopic;

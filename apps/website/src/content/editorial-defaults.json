@@ -1,0 +1,129 @@
+{
+  "guides": {
+    "trips": {
+      "slug": "day-trips-from-marrakech",
+      "topic": "experiences",
+      "cover": "https://imagedelivery.net/qcrNy2QA3vt3EbTLsOQBpA/be55f330-8677-4ba8-f56a-d58ada867700/public",
+      "plan": "itinerary",
+      "products": [
+        "marrakech-agafaydesert",
+        "marrakech-ourika-valley",
+        "marrakech-imlildaytrip",
+        "marrakech-Essaouira day tour"
+      ],
+      "sources": [
+        [
+          "Agafay",
+          "https://visitmarrakech.com/en/destinations/agafay"
+        ],
+        [
+          "Ourika",
+          "https://visitmarrakech.com/en/places/ourika"
+        ],
+        [
+          "Imlil",
+          "https://visitmarrakech.com/en/places/imlil"
+        ],
+        [
+          "Essaouira",
+          "https://www.visitmorocco.com/en/travel/essaouira-mogador"
+        ]
+      ]
+    },
+    "areas": {
+      "slug": "where-to-stay-in-marrakech",
+      "topic": "villas",
+      "cover": "https://imagedelivery.net/qcrNy2QA3vt3EbTLsOQBpA/be40614e-73af-4a42-da45-971009032000/public",
+      "plan": "pool",
+      "products": [
+        "Villa-luxurious-terracotta",
+        "luxury-villa-marrakech"
+      ],
+      "sources": [
+        [
+          "Medina",
+          "https://www.visitmarrakech.com/en/places/the-medina-of-marrakech"
+        ],
+        [
+          "Guéliz",
+          "https://www.visitmarrakech.com/en/places/gueliz"
+        ],
+        [
+          "Hivernage",
+          "https://visitmarrakech.com/fr/lieux/lhivernage"
+        ],
+        [
+          "Palmeraie",
+          "https://www.visitmarrakech.com/en/places/the-palmeraie-annakhil"
+        ]
+      ]
+    },
+    "clubs": {
+      "slug": "marrakech-beach-club-prices",
+      "topic": "beachclubs",
+      "cover": "https://imagedelivery.net/qcrNy2QA3vt3EbTLsOQBpA/a1ec242f-99ec-4713-05a7-57bb02d98f00/public",
+      "plan": "party",
+      "products": [
+        "marrakech-beachclub-cafedelmar",
+        "marrakech-beachclub-snob beach",
+        "marrakech-beachclub-famous-beach"
+      ],
+      "sources": []
+    },
+    "dinner": {
+      "slug": "marrakech-rooftop-or-dinner-show",
+      "topic": "restaurants",
+      "cover": "https://imagedelivery.net/qcrNy2QA3vt3EbTLsOQBpA/46a5e420-b921-4a57-5ae0-5085ec797b00/public",
+      "plan": "nightlife",
+      "products": [
+        "restaurant-marrakech-Nobu",
+        "restaurant-marrakech-comptoirdarna",
+        "best-restaurant-marrakech-nouba"
+      ],
+      "sources": [
+        [
+          "Nobu",
+          "https://www.nobuhotels.com/marrakech/dining/rooftop-garden-restaurant-sushi-bar/"
+        ],
+        [
+          "Comptoir Darna",
+          "https://www.comptoirmarrakech.com/"
+        ],
+        [
+          "Nouba",
+          "https://noubamarrakech.com/"
+        ]
+      ]
+    }
+  },
+  "plans": {
+    "luxury": {
+      "slug": "luxury-concierge-marrakech",
+      "topic": "villas"
+    },
+    "private": {
+      "slug": "private-concierge-marrakech",
+      "topic": "general"
+    },
+    "pool": {
+      "slug": "marrakech-villas-private-pool",
+      "topic": "villas"
+    },
+    "nightlife": {
+      "slug": "marrakech-vip-nightlife",
+      "topic": "nightclubs"
+    },
+    "airport": {
+      "slug": "marrakech-airport-transfers",
+      "topic": "transportation"
+    },
+    "party": {
+      "slug": "marrakech-stag-hen-weekends",
+      "topic": "beachclubs"
+    },
+    "itinerary": {
+      "slug": "marrakech-itinerary",
+      "topic": "experiences"
+    }
+  }
+}

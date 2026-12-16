@@ -2,23 +2,22 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
-import { guideCopy, guideImage } from "@/lib/guide-content.server";
-import { guideIds, guidePath, type GuideId } from "@/lib/guides";
+import { guideCopy } from "@/lib/guide-content.server";
+import type { PublishedPage } from "@/content/editorial-types";
 import { localizedPath } from "@/lib/seo-paths";
 
-export default function GuideCards({ locale, current }: { locale: Locale; current?: GuideId }) {
+export default function GuideCards({ locale, current, articles }: { locale: Locale; current?: string; articles: PublishedPage[] }) {
   const copy = guideCopy(locale);
   return (
     <div className="grid gap-x-7 gap-y-10 md:grid-cols-3">
-      {guideIds.filter(id => id !== current).map((id, index) => {
-        const article = copy.articles[id];
+      {articles.filter(page => page.slug !== current).slice(0, current ? 3 : undefined).map(({ slug: id, text: article, cover }, index) => {
         const featured = !current && index === 0;
         const Heading = featured ? "h2" : current ? "h3" : "h2";
         return (
-          <Link key={id} href={localizedPath(locale, guidePath(id))} data-track-target={`guide.${id}`}
+          <Link key={id} href={localizedPath(locale, "/blog/" + id)} data-track-target={`guide.${id}`}
             className={featured ? "group grid items-center gap-6 md:col-span-3 md:grid-cols-[1.3fr_1fr] md:gap-12" : "group"}>
             <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-orange-100">
-              <Image src={guideImage(id)} fill priority={featured} alt={article.photo}
+              <Image src={cover} fill priority={featured} alt={article.photo}
                 sizes={featured ? "(min-width: 768px) 54vw, 100vw" : "(min-width: 768px) 31vw, 100vw"}
                 className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
             </div>

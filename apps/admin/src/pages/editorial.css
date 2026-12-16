@@ -1,0 +1,56 @@
+.editorial { max-width: 1280px; margin: 0 auto; color: #282322; }
+.editorial input:not([type=checkbox]), .editorial select, .editorial textarea {
+  display: block; width: 100%; min-width: 0; padding: 11px 12px; background: white; border: 1px solid #dbd9d6;
+  border-radius: 9px; color: #262524; font-size: 14px; line-height: 1.55; font-weight: 400;
+}
+.editorial textarea { resize: vertical; }
+.editorial :focus-visible { outline: 2px solid #b35228; outline-offset: 2px; }
+.editorial small { display: block; color: #6c635f; font-size: 12px; line-height: 1.6; font-weight: 400; overflow-wrap: anywhere; }
+.editorial button { cursor: pointer; }
+.editorial button:disabled { opacity: .52; cursor: default; }
+.ed-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ed-tools, .ed-actions, .ed-languages, .ed-section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ed-tools { margin: 18px 0; }
+.ed-tools input { flex: 1 1 220px; }
+.ed-tools select { max-width: 185px; }
+.ed-panel { background: #fff; padding: 23px; border: 1px solid #e5e0dc; border-radius: 16px; display: grid; gap: 16px; min-width: 0; }
+.ed-panel h2 { font-size: 18px; margin: 0; }
+.ed-panel label { display: grid; min-width: 0; gap: 7px; font-weight: 600; font-size: 13px; }
+.ed-panel .ed-check { display: flex; align-items: center; font-weight: 400; margin: -3px 0; }
+.ed-check input { width: 16px; height: 16px; accent-color: #a54724; }
+.ed-list { overflow: hidden; padding: 0; gap: 0; }
+.ed-list > p { padding: 15px 22px; }
+.ed-row { border: 0; background: white; color: inherit; padding: 17px 22px; display: grid; align-items: center; grid-template-columns: 66px minmax(0, 1fr) auto 70px; text-align: left; gap: 18px; }
+.ed-row + .ed-row { border-top: 1px solid #eeeae6; }
+.ed-row:hover { background: #fffaf5; }
+.ed-row img, .ed-monogram { width: 66px; height: 50px; object-fit: cover; border-radius: 9px; }
+.ed-monogram { display: grid; place-items: center; color: #984225; background: #faeee2; font: bold 23px Georgia, serif; }
+.ed-row strong { display: block; margin-bottom: 4px; overflow-wrap: anywhere; }
+.ed-state { font-size: 12px; background: #fff0d4; color: #744816; font-weight: 600; border-radius: 20px; padding: 6px 11px; justify-self: start; }
+.ed-state.live { color: #1b6241; background: #e5f6ed; }
+.ed-edit { justify-self: end; color: #994724; font-weight: 600; }
+.ed-actions { position: sticky; top: 0; z-index: 3; padding: 12px 0; background: #f5f6f8; border-bottom: 1px solid #dfdeda; }
+.ed-actions strong, .ed-section-head b, .ed-section-head a { margin-right: auto; font-size: 14px; }
+.ed-languages { margin: 18px 0; }
+.ed-languages button, .ed-section-head button { border: 1px solid #dfdcd7; background: #fff; color: #51433d; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; }
+.ed-languages button[aria-pressed=true] { color: white; background: #342721; border-color: #342721; }
+.ed-languages button:hover, .ed-section-head button:hover { border-color: #b9562f; }
+.ed-columns { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 22px; align-items: start; }
+.ed-stack { display: grid; gap: 18px; min-width: 0; }
+.ed-search { border-radius: 10px; background: #f8f9fb; padding: 14px; overflow-wrap: anywhere; }
+.ed-search strong { display: block; color: #233f9c; font-weight: 500; font-size: 18px; margin: 6px 0; }
+.ed-search p { margin: 0; line-height: 1.6; font-size: 13px; color: #4b5057; }
+.ed-cover, .ed-preview img { width: 100%; border-radius: 10px; aspect-ratio: 2/1; object-fit: cover; }
+.ed-preview { max-width: 750px; margin: auto; padding: clamp(22px, 4vw, 52px); line-height: 1.75; overflow-wrap: anywhere; }
+.ed-preview h1 { font: bold 36px/1.15 Georgia,serif; margin: 0; }
+.ed-preview p { white-space: pre-line; }
+.ed-preview blockquote { background: #fff3e6; margin: 0; padding: 18px; border-left: 3px solid #bb572b; }
+@media(max-width: 1050px) {
+  .ed-columns { grid-template-columns: minmax(0,1fr); }
+  .ed-row { grid-template-columns: 66px minmax(0, 1fr); gap: 8px 12px; }
+  .ed-edit { display: none; }
+  .ed-state { grid-column: 2; }
+  .ed-actions strong { width: 100%; order: 1; }
+}
+
+.ed-hint { color: #72512f; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }

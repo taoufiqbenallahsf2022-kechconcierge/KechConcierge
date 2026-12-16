@@ -29,6 +29,7 @@ import { WhatsappConversationsList, WhatsappConversationsDetail } from "./featur
 import { WhatsappMessagesList, WhatsappMessagesDetail } from "./features/whatsapp-messages/WhatsappMessagesPages";
 import { ChatMessagesList, ChatMessagesDetail } from "./features/chat-messages/ChatMessagesPages";
 import { Activities, BeachClubs, NightClubs, Packs, Restaurants, Transportation, Villas } from "./features/catalog/IndependentCatalogPages";
+import { EditorialStudio } from "./pages/EditorialPage";
 import { WebsiteConfigurationPage } from "./pages/WebsiteConfigurationPage";
 import { ProductCtaConfigurationPage } from "./pages/ProductCtaConfigurationPage";
 import { OrdersList, OrderCreate, OrderDetail } from "./features/orders/OrdersPages";
@@ -76,6 +77,7 @@ export default function App() {
         <Route path="visitors/:id" element={<VisitorDetailPage />} />
         <Route path="website" element={<Navigate to="/website/slideshow" replace />} />
         <Route path="website/slideshow" element={<WebsiteConfigurationPage />} />
+        <Route path="website/seo" element={<EditorialStudio />} />
         <Route path="website/product-ctas" element={<ProductCtaConfigurationPage />} />
         <Route path="website-configuration" element={<Navigate to="/website/slideshow" replace />} />
         <Route path="email-studio" element={<EmailStudioPage />} />

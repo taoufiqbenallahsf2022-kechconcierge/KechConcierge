@@ -4,6 +4,8 @@ import { interactionHeaders, trackInteraction } from "@/lib/interactions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bot, History, MessageSquarePlus, Send, X } from "lucide-react";
 import { CecileAvatar } from "@/components/chat/CecileAvatar";
+import { publicCategories } from "@/lib/public-catalog";
+import { getCategoryContent } from "@/lib/catalog-api";
 import { guideIds } from "@/lib/guides";
 import guideDrafts from "@/content/guides/drafts.json";
 import { planIds } from "@/lib/plans";
@@ -53,6 +55,15 @@ function chatIdFromPath(pathname: string) {
   return chatIndex >= 0 ? segments[chatIndex + 1] ?? null : null;
 }
 
+const guideRequest = {
+  "en": "Could you help me choose between the {category} options in Marrakech?",
+  "fr": "Pouvez-vous me conseiller à Marrakech dans la catégorie « {category} » ?",
+  "es": "¿Me ayudas a elegir entre las opciones de «{category}» en Marrakech?",
+  "it": "Mi aiuti a scegliere tra le proposte della categoria «{category}» a Marrakech?",
+  "pt": "Pode ajudar-me a escolher entre as opções de «{category}» em Marraquexe?",
+  "de": "Können Sie mich in Marrakesch zum Thema „{category}“ beraten?"
+};
+
 export default function ChatPage() {
   const pathname = usePathname();
   const router = useRouter();
@@ -67,6 +78,8 @@ export default function ChatPage() {
     if (routeChatId) return "";
     const guide = guideIds.find(id => id === params.get("guide"));
     if (guide) return guideDrafts[locale][guide];
+    const category = publicCategories.find(item => item.category === params.get("topic"));
+    if (category) return guideRequest[locale].replace("{category}", getCategoryContent(locale, category.type).label);
     const plan = planIds.find(id => id === params.get("plan"));
     if (!plan) return "";
     const days = params.get("days");

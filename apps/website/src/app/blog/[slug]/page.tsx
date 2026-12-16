@@ -6,8 +6,10 @@ import { CecileAvatar } from "@/components/chat/CecileAvatar";
 import GuideCards from "@/components/GuideCards";
 import { BeachClubExample, GuideCatalog } from "@/components/GuideCatalog";
 import { invitationCopy } from "@/lib/chat-invitation";
-import { guideCopy, guideDetails, guideImage, guideLocale, guideMetadata, siteUrl } from "@/lib/guide-content.server";
-import { guideBySlug, guidePath } from "@/lib/guides";
+import { getGuides, guideCopy, guideLocale, guideMetadata, siteUrl } from "@/lib/guide-content.server";
+import { guideBySlug } from "@/lib/guides";
+import { planIds } from "@/lib/plans";
+import { getEditorial } from "@/lib/editorial.server";
 import { getPlanCopy } from "@/lib/plan-copy.server";
 import { planPath } from "@/lib/plans";
 import { localizedPath, localizedUrl } from "@/lib/seo-paths";
@@ -15,28 +17,33 @@ import { localizedPath, localizedUrl } from "@/lib/seo-paths";
 type Props = { params: Promise<{ slug: string }> };
 
 async function resolveGuide({ params }: Props) {
-  const id = guideBySlug((await params).slug);
-  if (!id) notFound();
-  return { id, locale: await guideLocale() };
+  const { slug } = await params;
+  const locale = await guideLocale();
+  const { articles, current } = await getGuides(locale, slug);
+  if (!current) notFound();
+  return { locale, articles, current };
 }
 
 export async function generateMetadata(props: Props) {
-  const { id, locale } = await resolveGuide(props);
-  return guideMetadata(locale, id);
+  const { current, locale } = await resolveGuide(props);
+  return guideMetadata(locale, current);
 }
 
 export default async function GuidePage(props: Props) {
-  const { id, locale } = await resolveGuide(props);
+  const { locale, articles, current } = await resolveGuide(props);
+  const id = guideBySlug(current.slug);
   const copy = guideCopy(locale);
-  const article = copy.articles[id];
-  const { sources, plan } = guideDetails[id];
-  const url = localizedUrl(siteUrl, locale, guidePath(id));
+  const { text: article, sources, slug, cover } = current;
+  const plan = planIds.find(key => key === current.plan) ?? "private";
+  const { pages } = await getEditorial(locale, slug);
+  const planLabel = pages.find(p => p.kind === "service" && p.plan === plan)?.text.category ?? getPlanCopy(locale).pages[plan].short;
+  const url = localizedUrl(siteUrl, locale, `/blog/${slug}`);
   const indexUrl = localizedUrl(siteUrl, locale, "/blog");
   const publisher = { "@id": new URL("/#business", siteUrl).href, name: "Moorish Concierge", "@type": "Organization", url: siteUrl };
   const schemas = [{
     "@context": "https://schema.org", "@type": "BlogPosting", headline: article.title,
-    description: article.intro, image: guideImage(id), articleSection: article.category, url,
-    inLanguage: locale, mainEntityOfPage: url, author: publisher, publisher,
+    description: article.intro, image: cover, articleSection: article.category, url,
+    dateModified: current.publishedAt || undefined, inLanguage: locale, mainEntityOfPage: url, author: publisher, publisher,
     isPartOf: { "@type": "Blog", name: copy.title, url: indexUrl },
     citation: sources.map(([, href]) => href),
   }, {
@@ -51,7 +58,7 @@ export default async function GuidePage(props: Props) {
     <div className="mx-auto max-w-[1200px] px-5 py-8 text-zinc-950 xl:px-8">
       {schemas.map(schema => <script key={schema["@type"]} type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />)}
-      <article data-track-component="travel-guide" data-track-view={`guide.${id}`}>
+      <article data-track-component="travel-guide" data-track-view={`guide.${slug}`}>
         <Link href={localizedPath(locale, "/blog")} className="inline-flex items-center gap-2 text-sm font-bold hover:text-orange-700">
           <ArrowLeft size={16} aria-hidden />{copy.title}
         </Link>
@@ -62,7 +69,7 @@ export default async function GuidePage(props: Props) {
         </header>
         <figure>
           <div className="relative aspect-[3/2] overflow-hidden rounded-3xl sm:aspect-[5/2]">
-            <Image src={guideImage(id)} alt={article.photo} fill priority sizes="(min-width: 1200px) 1150px, 100vw" className="object-cover" />
+            <Image src={cover} alt={article.photo} fill priority sizes="(min-width: 1200px) 1150px, 100vw" className="object-cover" />
           </div>
           <figcaption className="mt-2 text-right text-sm text-zinc-600">{article.photo}</figcaption>
         </figure>
@@ -83,10 +90,10 @@ export default async function GuidePage(props: Props) {
                 {id === "clubs" && i === 0 && <BeachClubExample locale={locale} />}
               </section>
             ))}
-            <aside className="rounded-2xl bg-orange-100/70 p-6">
+            {article.tip && <aside className="rounded-2xl bg-orange-100/70 p-6">
               <h2 className="font-black text-orange-800">{copy.tip}</h2>
               <p className="mt-2 text-lg leading-8">{article.tip}</p>
-            </aside>
+            </aside>}
             {sources.length > 0 && (
               <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-zinc-600">
                 <strong>{copy.sources}</strong>
@@ -95,14 +102,14 @@ export default async function GuidePage(props: Props) {
             )}
             <section className="border-t border-orange-200 pt-8">
               <h2 className="mb-5 text-2xl font-black">{copy.plan}</h2>
-              <GuideCatalog id={id} locale={locale} />
+              <GuideCatalog page={current} locale={locale} />
               <div className="mt-6 flex flex-wrap items-center gap-5">
-                <Link href={localizedPath(locale, `/chat?guide=${id}`)} data-track-target={`guide.${id}.chat`}
+                <Link href={localizedPath(locale, id ? `/chat?guide=${id}` : `/chat?topic=${current.topic}`)} data-track-target={`guide.${slug}.chat`}
                   className="inline-flex items-center gap-3 rounded-full bg-orange-700 px-5 py-3 font-bold text-white hover:bg-orange-800">
                   <CecileAvatar size={30} />{invitationCopy[locale].cta}
                 </Link>
                 <Link href={localizedPath(locale, planPath(plan))} className="inline-flex items-center gap-2 font-bold hover:text-orange-700">
-                  {getPlanCopy(locale).pages[plan].short}<ArrowRight size={18} aria-hidden />
+                  {planLabel}<ArrowRight size={18} aria-hidden />
                 </Link>
               </div>
             </section>
@@ -111,7 +118,7 @@ export default async function GuidePage(props: Props) {
       </article>
       <section className="mt-16 border-t border-orange-200 pt-10">
         <h2 className="mb-6 text-3xl font-black">{copy.more}</h2>
-        <GuideCards current={id} locale={locale} />
+        <GuideCards articles={articles} current={slug} locale={locale} />
       </section>
     </div>
   );

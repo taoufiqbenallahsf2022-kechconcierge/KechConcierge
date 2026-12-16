@@ -1,12 +1,5 @@
-export const plans = {
-  luxury: { slug: "luxury-concierge-marrakech", topic: "villas" },
-  private: { slug: "private-concierge-marrakech", topic: "general" },
-  pool: { slug: "marrakech-villas-private-pool", topic: "villas" },
-  nightlife: { slug: "marrakech-vip-nightlife", topic: "nightclubs" },
-  airport: { slug: "marrakech-airport-transfers", topic: "transportation" },
-  party: { slug: "marrakech-stag-hen-weekends", topic: "beachclubs" },
-  itinerary: { slug: "marrakech-itinerary", topic: "experiences" },
-} as const;
+import defaults from "../content/editorial-defaults.json";
+export const plans = defaults.plans;
 
 export type PlanId = keyof typeof plans;
 export const planIds = Object.keys(plans) as PlanId[];

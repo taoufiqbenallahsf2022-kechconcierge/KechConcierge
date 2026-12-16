@@ -1,23 +1,23 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getCategoryContent } from "@/lib/catalog-api";
-import { cafeDelMar, guideCopy, guideDetails } from "@/lib/guide-content.server";
-import { guides, type GuideId } from "@/lib/guides";
+import { cafeDelMar, guideCopy } from "@/lib/guide-content.server";
+import type { PublishedPage } from "@/content/editorial-types";
 import type { Locale } from "@/lib/i18n";
 import { getProductRoutes } from "@/lib/product-index.server";
 import { getHomeProducts, getProductContent } from "@/lib/public-content.server";
 import { publicCategories } from "@/lib/public-catalog";
 import { localizedPath } from "@/lib/seo-paths";
 
-export async function GuideCatalog({ id, locale }: { id: GuideId; locale: Locale }) {
-  const category = publicCategories.find(c => c.category === guides[id].topic)!;
+export async function GuideCatalog({ page, locale }: { page: PublishedPage; locale: Locale }) {
+  const category = publicCategories.find(c => c.category === page.topic)!;
   const [home, routes] = await Promise.all([getHomeProducts(locale), getProductRoutes()]);
   const items = home.status === "ok" ? home.data[category.homeKey] : undefined;
   return (
     <div className="flex flex-wrap gap-3">
       <Link className="rounded-full bg-zinc-950 px-5 py-3 font-bold text-white hover:bg-orange-700"
         href={localizedPath(locale, `/${category.category}`)}>{getCategoryContent(locale, category.type).label}</Link>
-      {routes && guideDetails[id].products.map(code => {
+      {routes && page.products.map(code => {
         const item = items?.find(p => p.type === category.type && p.uniqueCode === code);
         if (!item?.title || !routes.products.some(p => p.type === category.type && p.uniqueCode === code)) return null;
         const slug = routes.toSlug(category.type, code);

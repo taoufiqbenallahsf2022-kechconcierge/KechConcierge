@@ -26,6 +26,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 test("Production HTML contains public content and crawlable links across languages and product types", { timeout: 120000 }, async () => {
   let offline = false;
+  let editorialLive = false;
   const counts = new Map();
   const api = createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");
@@ -33,6 +34,22 @@ test("Production HTML contains public content and crawlable links across languag
     const language = (url.searchParams.get("lang") || "en").toUpperCase();
     const send = (data, status = 200) => { res.writeHead(status, { "Content-Type": "application/json" }); res.end(JSON.stringify(data)); };
     if (offline) return send({}, 503);
+    if (url.pathname === "/api/website-configuration/editorial") {
+      if (!editorialLive) return send([]);
+      const lang = language.toLowerCase();
+      const sample = (kind, slug, title) => ({
+        kind, slug, cover: "https://imagedelivery.net/qcrNy2QA3vt3EbTLsOQBpA/sample/public",
+        topic: "experiences", plan: "airport", sources: [], products: [],
+        publishedAt: "2026-12-16T12:00:00.000Z",
+        text: { category: lang + " label", photo: "Example", title: lang + " " + title,
+          intro: lang + " article intro", tip: "Local insight", seoTitle: lang + " SEO " + title,
+          seoDescription: lang + " custom description",
+          sections: url.searchParams.get("slug") === slug ? [{ title: "Overview", text: lang + " body copy" }] : [] },
+      });
+      return send([sample("blog", "new-marrakech-guide", "New article"),
+        sample("blog", "day-trips-from-marrakech", "Revised article"),
+        sample("service", "marrakech-airport-transfers", "Revised service")]);
+    }
     if (url.pathname === "/api/products/details/marrakech-beachclub-cafedelmar") {
       const uniqueCode = "marrakech-beachclub-cafedelmar";
       return send({ ...product("SWIMMINGPOOL", language), uniqueCode, plans: [
@@ -195,6 +212,31 @@ test("Production HTML contains public content and crawlable links across languag
       }
     }
     assert.equal(headlines.size, 24);
+    editorialLive = true;
+    const revised = await fetch(base + "/sitemap.xml").then(r => r.text());
+    const paths = Array.from(revised.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+    assert.equal(paths.length, urls.length + 6);
+    assert.equal(new Set(paths).size, paths.length);
+    for (const lang of ["en", "fr", "it", "es", "pt", "de"]) {
+      const prefix = lang === "en" ? "" : "/" + lang;
+      const hub = visible(await fetch(base + prefix + "/blog").then(r => r.text()));
+      assert.ok(hub.includes('href="' + prefix + '/blog/new-marrakech-guide"'));
+      assert.ok(hub.includes(lang + " Revised article"));
+      for (const [path, title] of [["/blog/new-marrakech-guide", "New article"],
+        ["/blog/day-trips-from-marrakech", "Revised article"], ["/services/marrakech-airport-transfers", "Revised service"]]) {
+        const page = await fetch(base + prefix + path);
+        assert.equal(page.status, 200);
+        const content = visible(await page.text());
+        assert.ok(content.includes("<title>" + lang + " SEO " + title + "</title>"), path);
+        assert.ok(content.includes('content="' + lang + ' custom description"'), path);
+        assert.ok(content.includes(lang + " body copy"), path);
+        assert.ok(content.includes('rel="canonical" href="https://moorishconcierge.com' + prefix + path + '"'));
+        assert.ok(paths.includes("https://moorishconcierge.com" + prefix + path));
+      }
+    }
+    editorialLive = false;
+    assert.equal((await fetch(base + "/blog/new-marrakech-guide")).status, 404);
+    assert.ok(!(await fetch(base + "/sitemap.xml").then(r => r.text())).includes("new-marrakech-guide"));
     assert.equal((await fetch(base + "/fr/blog/unlisted")).status, 404);
     offline = true;
     const fallback = await fetch(base + "/blog/marrakech-beach-club-prices");

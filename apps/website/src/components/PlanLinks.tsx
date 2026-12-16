@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Car, ConciergeBell, House, Music, PartyPopper, Sun } from "lucide-react";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { getEditorial } from "@/lib/editorial.server";
 import { getPlanCopy } from "@/lib/plan-copy.server";
-import { planIds, planPath, type PlanId } from "@/lib/plans";
+import { plans, planIds, planPath, type PlanId } from "@/lib/plans";
 import { localizedPath } from "@/lib/seo-paths";
 
 const icons = { luxury: Sun, private: ConciergeBell, pool: House, nightlife: Music, airport: Car, party: PartyPopper, itinerary: CalendarDays };
 
-export default function PlanLinks({ locale, current }: { locale: Locale; current?: PlanId }) {
+export default async function PlanLinks({ locale, current }: { locale: Locale; current?: PlanId }) {
   const copy = getPlanCopy(locale);
+  const { pages } = await getEditorial(locale, current ? plans[current].slug : "");
   return (
     <section className="mx-auto grid max-w-[1380px] gap-7 px-5 py-14 lg:grid-cols-[1fr_2fr] xl:px-8">
       <div>
@@ -25,7 +27,7 @@ export default function PlanLinks({ locale, current }: { locale: Locale; current
             <Link key={id} href={localizedPath(locale, planPath(id))} prefetch={false}
               className="group flex items-center gap-3 border-b border-orange-100 py-4 font-bold text-zinc-900 hover:text-orange-700">
               <Icon size={19} aria-hidden className="shrink-0 text-orange-700" />
-              {copy.pages[id].short}
+              {pages.find(page => page.kind === "service" && page.plan === id)?.text.category ?? copy.pages[id].short}
               <ArrowUpRight size={17} aria-hidden className="ml-auto shrink-0 transition-transform group-hover:translate-x-0.5" />
             </Link>
           );

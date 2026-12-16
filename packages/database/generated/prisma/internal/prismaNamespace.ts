@@ -384,6 +384,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  EditorialPage: 'EditorialPage',
   WebsiteConfiguration: 'WebsiteConfiguration',
   EmailVerificationToken: 'EmailVerificationToken',
   Segment: 'Segment',
@@ -463,10 +464,84 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "websiteConfiguration" | "emailVerificationToken" | "segment" | "senderEmail" | "emailTemplate" | "audienceAutomation" | "automationRun" | "emailMessage" | "emailEvent" | "recordFlow" | "recordFlowVersion" | "recordFlowRun" | "recordFlowActivityRun" | "product" | "villa" | "villaImage" | "restaurant" | "restaurantImage" | "beachClub" | "beachClubImage" | "beachClubPlan" | "beachClubPlanOption" | "nightClub" | "nightClubImage" | "nightClubPlan" | "nightClubPlanOption" | "pack" | "packImage" | "packPlan" | "packPlanOption" | "activity" | "activityImage" | "activityPlan" | "activityPlanOption" | "transportation" | "transportationImage" | "transportationPlan" | "transportationPlanOption" | "whatsAppConversation" | "whatsAppMessage" | "individual" | "lead" | "prospect" | "account" | "consent" | "pageVisit" | "visitor" | "visitorIdentity" | "interaction" | "agentQuery" | "agentQueryExecution" | "contactRequest" | "conciergeOrder" | "conciergeOrderItem" | "conciergeOrderPayment" | "tripCart" | "tripCartItem" | "chat" | "chatAgentTask" | "chatAgentHandoff" | "visitorJourney" | "chatMessage" | "user" | "adminPushSubscription"
+    modelProps: "editorialPage" | "websiteConfiguration" | "emailVerificationToken" | "segment" | "senderEmail" | "emailTemplate" | "audienceAutomation" | "automationRun" | "emailMessage" | "emailEvent" | "recordFlow" | "recordFlowVersion" | "recordFlowRun" | "recordFlowActivityRun" | "product" | "villa" | "villaImage" | "restaurant" | "restaurantImage" | "beachClub" | "beachClubImage" | "beachClubPlan" | "beachClubPlanOption" | "nightClub" | "nightClubImage" | "nightClubPlan" | "nightClubPlanOption" | "pack" | "packImage" | "packPlan" | "packPlanOption" | "activity" | "activityImage" | "activityPlan" | "activityPlanOption" | "transportation" | "transportationImage" | "transportationPlan" | "transportationPlanOption" | "whatsAppConversation" | "whatsAppMessage" | "individual" | "lead" | "prospect" | "account" | "consent" | "pageVisit" | "visitor" | "visitorIdentity" | "interaction" | "agentQuery" | "agentQueryExecution" | "contactRequest" | "conciergeOrder" | "conciergeOrderItem" | "conciergeOrderPayment" | "tripCart" | "tripCartItem" | "chat" | "chatAgentTask" | "chatAgentHandoff" | "visitorJourney" | "chatMessage" | "user" | "adminPushSubscription"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    EditorialPage: {
+      payload: Prisma.$EditorialPagePayload<ExtArgs>
+      fields: Prisma.EditorialPageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EditorialPageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EditorialPageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>
+        }
+        findFirst: {
+          args: Prisma.EditorialPageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EditorialPageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>
+        }
+        findMany: {
+          args: Prisma.EditorialPageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>[]
+        }
+        create: {
+          args: Prisma.EditorialPageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>
+        }
+        createMany: {
+          args: Prisma.EditorialPageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EditorialPageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>[]
+        }
+        delete: {
+          args: Prisma.EditorialPageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>
+        }
+        update: {
+          args: Prisma.EditorialPageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>
+        }
+        deleteMany: {
+          args: Prisma.EditorialPageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EditorialPageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EditorialPageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>[]
+        }
+        upsert: {
+          args: Prisma.EditorialPageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EditorialPagePayload>
+        }
+        aggregate: {
+          args: Prisma.EditorialPageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEditorialPage>
+        }
+        groupBy: {
+          args: Prisma.EditorialPageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EditorialPageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EditorialPageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EditorialPageCountAggregateOutputType> | number
+        }
+      }
+    }
     WebsiteConfiguration: {
       payload: Prisma.$WebsiteConfigurationPayload<ExtArgs>
       fields: Prisma.WebsiteConfigurationFieldRefs
@@ -5242,6 +5317,19 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const EditorialPageScalarFieldEnum = {
+  slug: 'slug',
+  draft: 'draft',
+  published: 'published',
+  revision: 'revision',
+  publishedAt: 'publishedAt',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
+} as const
+
+export type EditorialPageScalarFieldEnum = (typeof EditorialPageScalarFieldEnum)[keyof typeof EditorialPageScalarFieldEnum]
+
+
 export const WebsiteConfigurationScalarFieldEnum = {
   id: 'id',
   heroSlides: 'heroSlides',
@@ -6834,6 +6922,20 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -6865,20 +6967,6 @@ export type EnumAutomationScheduleTypeFieldRefInput<$PrismaModel> = FieldRefInpu
  * Reference to a field of type 'AutomationScheduleType[]'
  */
 export type ListEnumAutomationScheduleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AutomationScheduleType[]'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -7397,6 +7485,7 @@ export type PrismaClientOptions = ({
   queryPlanCacheMaxSize?: number
 }
 export type GlobalOmitConfig = {
+  editorialPage?: Prisma.EditorialPageOmit
   websiteConfiguration?: Prisma.WebsiteConfigurationOmit
   emailVerificationToken?: Prisma.EmailVerificationTokenOmit
   segment?: Prisma.SegmentOmit

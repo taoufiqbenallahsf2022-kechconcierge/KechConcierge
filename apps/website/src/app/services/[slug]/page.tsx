@@ -11,6 +11,7 @@ import PlanLinks from "@/components/PlanLinks";
 import { getCategoryContent } from "@/lib/catalog-api";
 import { invitationCopy } from "@/lib/chat-invitation";
 import { getDictionary, getLocaleFromPath } from "@/lib/i18n";
+import { getEditorial } from "@/lib/editorial.server";
 import { getPlanCopy } from "@/lib/plan-copy.server";
 import { planSelection } from "@/lib/plan-products";
 import { planBySlug, planPath } from "@/lib/plans";
@@ -28,18 +29,23 @@ const getPlan = cache(async (slug: string) => {
   const locale = getLocaleFromPath((await headers()).get("x-moorish-public-pathname") || "/");
   const copy = getPlanCopy(locale);
   const path = planPath(id);
-  const home = await getHomeProducts(locale);
+  const [home, { pages }] = await Promise.all([getHomeProducts(locale), getEditorial(locale, slug)]);
+  const published = pages.find(p => p.kind === "service" && p.slug === slug);
+  const text = published?.text;
+  const page = text ? {
+    ...text, short: text.category, steps: text.sections.map(s => ({ title: s.title, body: s.text })),
+  } : copy.pages[id];
   const { categories, items } = planSelection(id, home.status === "ok" ? home.data : {});
   return {
-    id, locale, path, copy, page: copy.pages[id], categories, items,
-    url: localizedUrl(siteUrl, locale, path), hero: items[0],
+    id, locale, path, copy, page, text, categories, items,
+    url: localizedUrl(siteUrl, locale, path), hero: published?.cover ? { thumbnail: published.cover, thumbnailAlt: text?.photo, title: page.title } : items[0],
   };
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { page, path, url, hero } = await getPlan((await params).slug);
-  const title = `${page.title} | Moorish Concierge`;
-  const description = page.intro;
+  const { page, path, url, hero, text } = await getPlan((await params).slug);
+  const title = text?.seoTitle || `${page.title} | Moorish Concierge`;
+  const description = text?.seoDescription || page.intro;
   const images = hero ? [hero.thumbnail] : undefined;
   return {
     title, description,
