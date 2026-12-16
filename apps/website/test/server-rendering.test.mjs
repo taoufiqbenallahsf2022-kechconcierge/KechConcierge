@@ -107,6 +107,52 @@ test("Production HTML contains public content and crawlable links across languag
     assert.doesNotMatch(sitemap, /%20|\/(fr|es|de|pt|it)\/</);
     const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
     assert.equal(new Set(urls).size, urls.length);
+    const plans = urls.filter(url => url.includes("/services/"));
+    assert.equal(plans.length, 42);
+    const headings = new Set();
+    for (const language of ["en", "fr", "es", "it", "de", "pt"]) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      const localized = plans.filter(url => new URL(url).pathname.startsWith(prefix + "/services/"));
+      assert.equal(localized.length, 7);
+      const services = visible(await fetch(base + prefix + "/services").then(r => r.text()));
+      const home = visible(await fetch(base + prefix + "/").then(r => r.text()));
+      for (const url of localized) {
+        const path = new URL(url).pathname;
+        for (const source of [home, services]) assert.ok(source.includes('href="' + path + '"'), path);
+        const res = await fetch(base + path, { redirect: "manual" });
+        assert.equal(res.status, 200, path);
+        const html = await res.text();
+        const content = visible(html);
+        const h1 = content.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1];
+        assert.ok(h1 && content.includes("<title>" + h1 + " | Moorish Concierge</title>"), path);
+        headings.add(h1);
+        assert.ok(content.includes('rel="canonical" href="' + url + '"'), path);
+        assert.equal((content.match(/hreflang="/gi) || []).length, 7, path);
+        assert.ok(!content.includes("noindex"), path);
+        assert.ok(content.includes('href="' + prefix + '/chat?plan='), path);
+        assert.ok(html.includes('"@type":"BreadcrumbList"'), path);
+        if (path.endsWith("-itinerary")) {
+          assert.equal((content.match(/aria-pressed="/g) || []).length, 3);
+          assert.ok(content.includes(language === "es" ? "Esauira" : "Essaouira") && content.includes("Jemaa"), path);
+        } else assert.ok(html.includes('"@type":"Service"'), path);
+        if (path.endsWith("-private-pool")) {
+          assert.ok(!content.includes("fixture-villa"), "A generic villa is not a confirmed private-pool match");
+          assert.ok(content.includes('href="' + prefix + '/villas"'));
+        }
+        if (path.endsWith("-airport-transfers")) assert.ok(content.includes(prefix + "/transportation/fixture-transportation"));
+      }
+    }
+    assert.equal(headings.size, 42);
+    const draft = async path => {
+      const html = visible(await fetch(base + path).then(r => r.text()));
+      return html.match(/<textarea[^>]*>(.*?)<\/textarea>/)?.[1];
+    };
+    assert.match(await draft("/fr/chat?plan=itinerary&days=5"), /5 jours/);
+    assert.match(await draft("/chat?plan=airport"), /Menara/);
+    assert.equal(await draft("/chat?plan=unknown"), "");
+    assert.equal(await draft("/chat/fixture?plan=airport"), "");
+    assert.equal((await fetch(base + "/fr/services/unknown-plan")).status, 404);
+
     for (const language of ["en", "fr", "es", "it", "de", "pt"]) {
       const prefix = language === "en" ? "" : `/${language}`;
       const listing = await fetch(`${base}${prefix}/villas?page=2&utm_source=social`).then(r => r.text());

@@ -1,0 +1,56 @@
+{
+  "en": {
+    "luxury": "I’d like help planning a luxury stay in Marrakech.",
+    "private": "I’ve arranged part of my trip and need help with the rest.",
+    "pool": "Can you help me choose a Marrakech villa with a private pool?",
+    "nightlife": "I’d like help choosing a club and requesting a VIP table in Marrakech.",
+    "airport": "I need a private transfer from Marrakech Menara Airport.",
+    "party": "I’m planning a stag or hen weekend in Marrakech. Can you suggest a group plan?",
+    "itinerary": "Can you help me tailor a {days}-day Marrakech itinerary?"
+  },
+  "fr": {
+    "luxury": "J’aimerais organiser un séjour de luxe à Marrakech.",
+    "private": "J’ai déjà organisé une partie de mon séjour. Pouvez-vous m’aider pour la suite ?",
+    "pool": "Je cherche une villa avec piscine privée à Marrakech. Pouvez-vous me conseiller ?",
+    "nightlife": "Je voudrais choisir un club et demander une table VIP à Marrakech.",
+    "airport": "Je souhaite organiser un transfert privé depuis l’aéroport Marrakech-Ménara.",
+    "party": "Je prépare un EVJF ou un EVG à Marrakech. Quelles idées proposez-vous pour notre groupe ?",
+    "itinerary": "Pouvez-vous m’aider à personnaliser un séjour de {days} jours à Marrakech ?"
+  },
+  "it": {
+    "luxury": "Vorrei organizzare un soggiorno di lusso a Marrakech.",
+    "private": "Ho già organizzato parte del viaggio e mi serve aiuto per il resto.",
+    "pool": "Mi aiuti a scegliere una villa con piscina privata a Marrakech?",
+    "nightlife": "Vorrei scegliere un locale e richiedere un tavolo VIP a Marrakech.",
+    "airport": "Mi serve un transfer privato dall’aeroporto di Marrakech Menara.",
+    "party": "Mi aiuti a organizzare un addio al celibato o al nubilato a Marrakech?",
+    "itinerary": "Mi aiuti a personalizzare un itinerario di {days} giorni a Marrakech?"
+  },
+  "es": {
+    "luxury": "Me gustaría organizar una estancia de lujo en Marrakech.",
+    "private": "Ya tengo parte del viaje organizado y necesito ayuda con el resto.",
+    "pool": "¿Me ayudas a elegir una villa con piscina privada en Marrakech?",
+    "nightlife": "Quiero elegir una discoteca y solicitar una mesa VIP en Marrakech.",
+    "airport": "Necesito un traslado privado desde el aeropuerto de Marrakech Menara.",
+    "party": "¿Me ayudas a organizar una despedida en Marrakech?",
+    "itinerary": "¿Me ayudas a personalizar un itinerario de {days} días en Marrakech?"
+  },
+  "pt": {
+    "luxury": "Gostaria de organizar uma estadia de luxo em Marraquexe.",
+    "private": "Já organizei parte da viagem e preciso de ajuda com o resto.",
+    "pool": "Pode ajudar-me a escolher uma villa com piscina privada em Marraquexe?",
+    "nightlife": "Quero escolher uma discoteca e pedir uma mesa VIP em Marraquexe.",
+    "airport": "Preciso de um transfer privado do aeroporto de Marraquexe Menara.",
+    "party": "Pode ajudar-me a organizar uma despedida de solteiro ou solteira em Marraquexe?",
+    "itinerary": "Pode ajudar-me a adaptar um roteiro de {days} dias em Marraquexe?"
+  },
+  "de": {
+    "luxury": "Ich möchte einen luxuriösen Aufenthalt in Marrakesch planen.",
+    "private": "Ein Teil meiner Reise steht schon fest. Können Sie mir beim Rest helfen?",
+    "pool": "Können Sie mir eine Villa mit privatem Pool in Marrakesch empfehlen?",
+    "nightlife": "Ich möchte einen Club auswählen und einen VIP-Tisch in Marrakesch anfragen.",
+    "airport": "Ich brauche einen privaten Transfer vom Flughafen Marrakesch Menara.",
+    "party": "Können Sie uns bei der Planung eines Junggesellenabschieds in Marrakesch helfen?",
+    "itinerary": "Können Sie mir helfen, eine Reise für {days} Tage in Marrakesch zu planen?"
+  }
+}

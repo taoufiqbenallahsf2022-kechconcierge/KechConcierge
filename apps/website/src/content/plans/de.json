@@ -1,0 +1,161 @@
+{
+  "heading": "Ihren Aufenthalt planen",
+  "advice": "Darauf kommt es an",
+  "selection": "Ideen für Ihre Reise",
+  "more": "Weitere Reiseideen",
+  "days": "Tage",
+  "day": "Tag",
+  "build": "Ihre Reiseroute",
+  "eyebrow": "Ein paar Tage in Marrakesch",
+  "pages": {
+    "luxury": {
+      "short": "Luxusreisen",
+      "title": "Luxus-Concierge in Marrakesch",
+      "intro": "Verbinden Sie eine private Villa mit einem Chauffeur, einem Abendessen auf der Dachterrasse und einem Ausflug ins Atlasgebirge. Wir planen die Reise nach Ihren Wünschen.",
+      "steps": [
+        {
+          "title": "Die richtige Lage",
+          "body": "Morgens auf den Golfplatz oder abends ins Zentrum? Wählen Sie die Villa nach Ihren häufigsten Wegen und fragen Sie nach der Zimmeraufteilung für Paare und Kinder."
+        },
+        {
+          "title": "Ein besonderer Abend",
+          "body": "Auf einer ruhigen Dachterrasse lässt es sich gut unterhalten. Für eine Feier bietet sich eine Dinnershow an. Erzählen Sie uns vom Anlass und Ihrem Musikgeschmack."
+        },
+        {
+          "title": "Zeit für einen späten Start",
+          "body": "Genießen Sie nach einer langen Nacht den Pool. Planen Sie die Ballonfahrt bei Sonnenaufgang oder den Ausflug nach Imlil für einen anderen Tag."
+        }
+      ]
+    },
+    "private": {
+      "short": "Privater Concierge",
+      "title": "Privater Concierge-Service in Marrakesch",
+      "intro": "Das Hotel ist schon gebucht? Wir helfen Ihnen auch bei einzelnen Tischreservierungen, Fahrten oder kurzfristigen Änderungen.",
+      "steps": [
+        {
+          "title": "Ein konkreter Wunsch",
+          "body": "Für ein Abendessen heute nennen Sie uns das Viertel, die Uhrzeit, die Personenzahl und die gewünschte Atmosphäre."
+        },
+        {
+          "title": "Wege abstimmen",
+          "body": "Liegt Ihr Riad in einer Fußgängerzone, fragen Sie nach der nächsten Zufahrt. Vereinbaren Sie dort einen Treffpunkt für Hin- und Rückfahrt."
+        },
+        {
+          "title": "Eine Alternative einplanen",
+          "body": "Sagen Sie uns, wo Sie flexibel sind. Cécile kann Alternativen vorschlagen. Mit Ihrer Zustimmung kümmert sich Asmaa um die Buchungsanfrage."
+        }
+      ]
+    },
+    "pool": {
+      "short": "Villen mit Pool",
+      "title": "Villa mit privatem Pool in Marrakesch mieten",
+      "intro": "Vergleichen Sie Villen für den Familienurlaub oder ein Wochenende mit Freunden. Achten Sie auf Schlafzimmer, Außenbereiche und Reisezeit.",
+      "steps": [
+        {
+          "title": "Betten zählen",
+          "body": "Drei Paare brauchen oft weniger Betten als sechs Freunde. Geben Sie auch an, wie viele Kinder mitreisen."
+        },
+        {
+          "title": "Poolheizung klären",
+          "body": "Fragen Sie im Winter nach Heizung, Vorlaufzeit und Aufpreis. Im Sommer sind Schattenplätze auf der Terrasse wichtig."
+        },
+        {
+          "title": "Gesamtkosten vergleichen",
+          "body": "Nennen Sie Reisedaten und Gesamtbudget. Fragen Sie, ob Reinigung, Mahlzeiten oder Fahrten extra kosten."
+        }
+      ]
+    },
+    "nightlife": {
+      "short": "VIP-Nachtleben",
+      "title": "Nachtclubs und VIP-Tische in Marrakesch reservieren",
+      "intro": "Planen Sie den Abend vom Essen bis zur Rückfahrt. Vergleichen Sie Clubs und finden Sie einen passenden VIP-Tisch für Ihre Gruppe.",
+      "steps": [
+        {
+          "title": "Musik auswählen",
+          "body": "Eine Dinnershow bringt die Gruppe zusammen. Wenn der DJ im Mittelpunkt steht, nennen Sie Musikstil und Datum für einen Blick ins Programm."
+        },
+        {
+          "title": "Kosten pro Person",
+          "body": "Fragen Sie, was der Mindestumsatz abdeckt, für wie viele Gäste er gilt und ob eine Anzahlung nötig ist."
+        },
+        {
+          "title": "Treffpunkt vereinbaren",
+          "body": "Legen Sie vor dem Einlass einen Abholort fest. Planen Sie für Gäste, die früher aufbrechen, eine eigene Rückfahrt."
+        }
+      ]
+    },
+    "airport": {
+      "short": "Flughafentransfer",
+      "title": "Privater Flughafentransfer in Marrakesch",
+      "intro": "Planen Sie die Fahrt vom Flughafen Marrakesch Menara zum Riad, Hotel oder zur Villa. Wählen Sie das Fahrzeug nach Personenzahl und Gepäck.",
+      "steps": [
+        {
+          "title": "Flugdaten angeben",
+          "body": "Senden Sie Flugnummer, Ankunftsdatum und Ortszeit. Prüfen Sie bei einer Landung nach Mitternacht das Datum auf dem Ticket."
+        },
+        {
+          "title": "Platzbedarf einschätzen",
+          "body": "Zählen Sie große Koffer, Kinderwagen und Golfbags. Geben Sie an, ob Sie Kindersitze benötigen."
+        },
+        {
+          "title": "Die letzten Meter",
+          "body": "Fragen Sie beim Riad nach dem nächsten mit dem Auto erreichbaren Stadttor. Schicken Sie bei einer Villa den Kartenstandort mit."
+        }
+      ]
+    },
+    "party": {
+      "short": "Junggesellenabschied",
+      "title": "Junggesellenabschied in Marrakesch planen",
+      "intro": "Ob Junggesellinnenabschied oder Männerwochenende, kombinieren Sie Villa, Beachclub und Abendessen passend zum Budget Ihrer Gruppe.",
+      "steps": [
+        {
+          "title": "Gemeinsames Budget",
+          "body": "Trennen Sie Unterkunft und Fahrten von freiwilligen Aktivitäten. Legen Sie die Abholung bei ähnlichen Ankunftszeiten zusammen."
+        },
+        {
+          "title": "Ort zum Feiern",
+          "body": "Prüfen Sie die Hausregeln der Villa zu Musik und Gästen. Für den ausgelassenen Teil des Tages bietet sich ein Beachclub an."
+        },
+        {
+          "title": "Den Abend planen",
+          "body": "Wählen Sie eine Dinnershow oder einen Clubtisch. Lassen Sie Zeit zum Umziehen und klären Sie die Rückfahrt vorab."
+        }
+      ]
+    },
+    "itinerary": {
+      "short": "3, 5 oder 7 Tage",
+      "title": "Marrakesch in 3, 5 oder 7 Tagen",
+      "intro": "Vergleichen Sie ein Wochenende in der Medina mit einer Woche inklusive Atlasgebirge und Essaouira. Passen Sie die Route mit Cécile an.",
+      "steps": [
+        {
+          "title": "Ankommen und orientieren",
+          "body": "Stellen Sie das Gepäck ab und spazieren Sie zum Jemaa el-Fna. Essen Sie bei später Ankunft in der Nähe Ihrer Unterkunft."
+        },
+        {
+          "title": "Souks und Agafay",
+          "body": "Besuchen Sie morgens die Märkte und fahren Sie nach dem Mittagessen zum Sonnenuntergang nach Agafay."
+        },
+        {
+          "title": "Ins Atlasgebirge",
+          "body": "Je nach Wanderlust bietet sich ein Spaziergang bei Imlil oder ein Mittagessen am Fluss im Ourika-Tal an."
+        },
+        {
+          "title": "Ein Tag am Pool",
+          "body": "Wählen Sie eine ruhige Liege oder einen Beachclub mit Musik. Abends geht es zur Dinnershow in die Stadt."
+        },
+        {
+          "title": "Ausflug nach Essaouira",
+          "body": "Nehmen Sie sich den ganzen Tag für die Küste. Erkunden Sie die Stadtmauer und die Gassen vor der Rückfahrt."
+        },
+        {
+          "title": "Die Palmeraie",
+          "body": "Unternehmen Sie eine Quad- oder Kameltour und lassen Sie den Abend bei Livemusik ausklingen."
+        },
+        {
+          "title": "Entspannt abreisen",
+          "body": "Frühstücken Sie in der Nähe des Riads und planen Sie Zeit für Gepäck und Fußweg zum Treffpunkt ein."
+        }
+      ]
+    }
+  }
+}
