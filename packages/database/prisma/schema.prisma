@@ -7,6 +7,16 @@ datasource db {
   provider = "postgresql"
 }
 
+model EditorialPage {
+  slug        String    @id
+  draft       Json
+  published   Json?
+  revision    Int       @default(1)
+  publishedAt DateTime?
+  updatedAt   DateTime  @updatedAt
+  updatedBy   String
+}
+
 model WebsiteConfiguration {
   id          String   @id @default("primary")
   heroSlides  Json     @default("[]")

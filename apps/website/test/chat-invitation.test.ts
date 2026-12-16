@@ -13,6 +13,10 @@ test("invitations match the actual discovery page in all six languages", () => {
     }
     assert.equal(invitationTopic(`${prefix}/experiences`), "experiences");
     assert.equal(invitationTopic(`${prefix}/activities/ourika`), "experiences");
+    assert.equal(invitationTopic(prefix + "/blog"), "general");
+    assert.equal(invitationTopic(prefix + "/blog/day-trips-from-marrakech"), "experiences");
+    assert.equal(invitationTopic(prefix + "/blog/marrakech-beach-club-prices"), "beachclubs");
+    assert.equal(invitationTopic(prefix + "/blog/missing"), null);
     assert.ok(invitationCopy[locale].messages.general);
     assert.ok(invitationCopy[locale].cta.includes("Cécile"));
   }

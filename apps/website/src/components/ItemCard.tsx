@@ -89,7 +89,7 @@ export default function ItemCard({
 
   const productPath =
     localizePath(
-      `/${category}/${slug}`
+      `/${category}/${encodeURIComponent(slug)}`
     );
 
   function openProduct(event: { preventDefault: () => void }) {

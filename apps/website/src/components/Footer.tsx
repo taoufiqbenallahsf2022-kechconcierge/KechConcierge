@@ -80,6 +80,10 @@ export default function Footer() {
               {t.footer.services}
             </FooterLink>
 
+            <FooterLink href={localizePath("/blog", locale)}>
+              {t.footer.guides}
+            </FooterLink>
+
             <FooterLink
               href={localizePath(
                 "/villas",

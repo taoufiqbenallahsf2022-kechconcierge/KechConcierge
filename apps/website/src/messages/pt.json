@@ -136,6 +136,7 @@
     "openChat": "Abrir chat"
   },
   "footer": {
+    "guides": "Guias de viagem de Marraquexe",
     "description": "Serviços privados de concierge para estadias, transporte, gastronomia, atividades, bem-estar e vida noturna em Marraquexe.",
     "slogan": "Marraquexe, através de um olhar marroquino.",
     "menu": "Explorar",
@@ -270,7 +271,7 @@
   "servicesPage": {
     "eyebrow": "Serviços",
     "title": "Tudo o que precisa para a sua estadia em Marraquexe.",
-    "description": "Descubra villas, transporte, atividades, clubes de praia, restaurantes e opções de bem-estar.",
+    "description": "Planeie a sua estadia em Marraquexe com um concierge privado. Descubra villas, transfers do aeroporto, excursões, clubes de praia, restaurantes e vida noturna.",
     "viewOptions": "Ver opções",
     "categories": {
       "villa": {

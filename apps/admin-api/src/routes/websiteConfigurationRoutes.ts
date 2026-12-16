@@ -1,3 +1,4 @@
+import { editorialRouter } from "./editorialRoutes.js";
 import { Router } from "express";
 import { Prisma } from "../../../../packages/database/generated/prisma/client.js";
 import { prisma } from "../lib/prisma.js";
@@ -5,6 +6,7 @@ import { createCloudflareDirectUpload } from "../services/cloudflareImagesServic
 import { HeroText, translateHeroText } from "../services/heroTranslationService.js";
 
 export const router = Router();
+router.use("/editorial", editorialRouter);
 const ctaTypes = ["VILLA", "TRANSPORTATION", "SWIMMINGPOOL", "NIGHTCLUB", "PACK", "ACTIVITY", "RESTAURANT", "SPA"];
 const ctaLocales = ["en", "fr", "de", "it", "pt", "es"];
 const ctaFields = ["booking", "options", "addToTrip", "optionAction", "optionsTitle"];

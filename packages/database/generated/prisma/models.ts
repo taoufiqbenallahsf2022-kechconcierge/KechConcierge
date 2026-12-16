@@ -8,6 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/EditorialPage.ts'
 export type * from './models/WebsiteConfiguration.ts'
 export type * from './models/EmailVerificationToken.ts'
 export type * from './models/Segment.ts'

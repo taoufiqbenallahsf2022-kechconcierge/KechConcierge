@@ -1,0 +1,161 @@
+{
+  "heading": "Préparer votre séjour",
+  "advice": "Les points à prévoir",
+  "selection": "Notre sélection",
+  "more": "D’autres idées de séjour",
+  "days": "jours",
+  "day": "Jour",
+  "build": "Composez votre itinéraire",
+  "eyebrow": "Quelques jours à Marrakech",
+  "pages": {
+    "luxury": {
+      "short": "Séjour de luxe",
+      "title": "Conciergerie de luxe à Marrakech",
+      "intro": "Une villa privée, un chauffeur, un dîner en terrasse et une escapade dans l’Atlas. Organisons votre séjour autour de vos envies.",
+      "steps": [
+        {
+          "title": "Bien choisir le quartier",
+          "body": "Golf au petit matin ou dîners en ville ? Choisissez la villa en fonction de vos sorties. Si vous voyagez avec des enfants, demandez un plan des chambres."
+        },
+        {
+          "title": "Prévoir une soirée d’exception",
+          "body": "Une terrasse pour discuter ou un dîner-spectacle pour faire la fête ? Précisez l’occasion et vos goûts musicaux pour affiner le choix de la table."
+        },
+        {
+          "title": "Garder une matinée libre",
+          "body": "Après une soirée tardive, profitez de la piscine. Réservez un autre jour pour un vol en montgolfière au lever du soleil ou une randonnée à Imlil."
+        }
+      ]
+    },
+    "private": {
+      "short": "Conciergerie privée",
+      "title": "Conciergerie privée à Marrakech",
+      "intro": "Vous avez déjà réservé votre hôtel ? Confiez-nous un dîner, un trajet ou un changement de dernière minute. Une seule demande suffit.",
+      "steps": [
+        {
+          "title": "Commencer par une demande",
+          "body": "Pour dîner ce soir, indiquez votre quartier, le nombre de convives et l’heure souhaitée. Une terrasse tranquille et un dîner animé appellent des adresses différentes."
+        },
+        {
+          "title": "Préciser le lieu de rendez-vous",
+          "body": "Si votre riad se trouve dans une ruelle piétonne, demandez à votre hôte où le chauffeur peut s’arrêter. Gardez ce repère pour le retour."
+        },
+        {
+          "title": "Prévoir une autre option",
+          "body": "Dites-nous ce qui est indispensable et ce qui peut changer. Cécile vous proposera des alternatives. Avec votre accord, Asmaa pourra suivre votre demande de réservation."
+        }
+      ]
+    },
+    "pool": {
+      "short": "Villas avec piscine",
+      "title": "Location de villas avec piscine privée à Marrakech",
+      "intro": "Comparez les villas avec piscine privée pour des vacances en famille ou entre amis. Tenez compte des couchages, de la terrasse et de la saison.",
+      "steps": [
+        {
+          "title": "Compter les couchages",
+          "body": "Trois couples et six amis ont rarement les mêmes besoins. Précisez le nombre de lits séparés souhaités et l’âge des enfants pour mieux cibler les villas."
+        },
+        {
+          "title": "Penser à la saison",
+          "body": "Une piscine privée n’est pas forcément chauffée. Renseignez-vous sur le supplément et le délai de mise en chauffe. En été, vérifiez les zones ombragées autour du bassin."
+        },
+        {
+          "title": "Comparer le coût du séjour",
+          "body": "Indiquez vos dates et votre budget global. Vérifiez les prestations comprises dans le tarif, notamment le ménage, les repas et les trajets avec chauffeur."
+        }
+      ]
+    },
+    "nightlife": {
+      "short": "Tables VIP",
+      "title": "Sorties à Marrakech et réservation de tables VIP",
+      "intro": "Du dîner à la piste de danse, choisissez votre club, renseignez-vous sur les tables VIP et organisez le retour en groupe.",
+      "steps": [
+        {
+          "title": "Commencer par la musique",
+          "body": "Un dîner-spectacle réunit le groupe en début de soirée. Si vous venez pour le DJ, indiquez la date et votre style musical pour vérifier la programmation."
+        },
+        {
+          "title": "Calculer le budget de la table",
+          "body": "Demandez ce que couvre le minimum de consommation, le nombre de personnes admises et le montant d’un éventuel acompte. Précisez votre budget pour le groupe."
+        },
+        {
+          "title": "Fixer le retour",
+          "body": "Convenez d’un point de rendez-vous devant le club avant d’entrer. Si certains souhaitent rentrer plus tôt, prévoyez un deuxième départ."
+        }
+      ]
+    },
+    "airport": {
+      "short": "Transferts aéroport",
+      "title": "Transfert privé depuis l’aéroport de Marrakech",
+      "intro": "Rejoignez votre riad, hôtel ou villa depuis l’aéroport Marrakech-Ménara. Choisissez le véhicule selon le nombre de passagers et les bagages.",
+      "steps": [
+        {
+          "title": "Transmettre les détails du vol",
+          "body": "Indiquez le numéro du vol, le jour et l’heure locale d’arrivée. Si vous atterrissez après minuit, reprenez la date d’arrivée inscrite sur le billet."
+        },
+        {
+          "title": "Prévoir la place pour les bagages",
+          "body": "Comptez les grandes valises, poussettes et sacs de golf. Un van peut être plus pratique qu’une berline pleine. Précisez si vous avez besoin de sièges enfants."
+        },
+        {
+          "title": "Repérer le dernier tronçon",
+          "body": "Pour un riad en médina, demandez la porte accessible en voiture la plus proche. Pour une villa excentrée, ajoutez sa position sur la carte à son nom."
+        }
+      ]
+    },
+    "party": {
+      "short": "EVJF et EVG",
+      "title": "Organiser un EVJF ou un EVG à Marrakech",
+      "intro": "Villa entre amis, beach club, dîner et sortie en boîte. Préparez un week-end à Marrakech avec un budget qui convient à tout le groupe.",
+      "steps": [
+        {
+          "title": "Fixer le budget par personne",
+          "body": "Séparez l’hébergement et les transferts des activités facultatives. Regroupez les arrivées selon les horaires de vol avant de répartir les frais."
+        },
+        {
+          "title": "Choisir le lieu de la fête",
+          "body": "Certaines villas limitent les invités, la musique et les fêtes. Vérifiez le règlement. Profitez d’un beach club pour danser et gardez la villa pour vous reposer."
+        },
+        {
+          "title": "Rythmer la soirée",
+          "body": "Choisissez un temps fort, comme un dîner-spectacle ou une table en club. Gardez du temps pour vous préparer et organisez le retour avant de sortir."
+        }
+      ]
+    },
+    "itinerary": {
+      "short": "3, 5 ou 7 jours",
+      "title": "Itinéraires à Marrakech en 3, 5 ou 7 jours",
+      "intro": "Du week-end dans la médina à une semaine entre l’Atlas et Essaouira, choisissez votre rythme et adaptez le programme avec Cécile.",
+      "steps": [
+        {
+          "title": "Premiers pas dans la médina",
+          "body": "Déposez vos valises, rejoignez la place Jemaa el-Fna à pied et profitez d’une terrasse. Dînez près du logement si le vol a du retard."
+        },
+        {
+          "title": "Des souks à Agafay",
+          "body": "Parcourez les souks le matin. Après le déjeuner, partez vers le désert de pierres d’Agafay pour le coucher du soleil. Fixez le retour avec le chauffeur."
+        },
+        {
+          "title": "Une journée dans l’Atlas",
+          "body": "Choisissez Imlil pour marcher en montagne ou l’Ourika pour déjeuner au bord de l’eau. Précisez la durée de marche souhaitée avant de choisir le parcours."
+        },
+        {
+          "title": "Au bord de la piscine",
+          "body": "Installez-vous au calme ou optez pour un beach club animé. Repassez à la villa avant un dîner-spectacle en ville."
+        },
+        {
+          "title": "Cap sur Essaouira",
+          "body": "Consacrez la journée à la côte. Longez les remparts, déjeunez et flânez dans les ruelles avant de rentrer à Marrakech."
+        },
+        {
+          "title": "Balade dans la Palmeraie",
+          "body": "Essayez le quad ou une balade à dos de dromadaire. Gardez l’après-midi pour la piscine et terminez par un dîner en musique."
+        },
+        {
+          "title": "Départ en douceur",
+          "body": "Prenez le petit-déjeuner près du riad ou de la villa. Prévoyez le temps de récupérer les bagages et de rejoindre le chauffeur pour l’aéroport."
+        }
+      ]
+    }
+  }
+}

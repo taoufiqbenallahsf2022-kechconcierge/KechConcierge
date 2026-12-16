@@ -1,8 +1,9 @@
-"use client";
+import { headers } from "next/headers";
+import PlanLinks from "@/components/PlanLinks";
+import { getCategoryContent } from "@/lib/catalog-api";
 import { publicCategories } from "@/lib/public-catalog";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import {
   getDictionary,
@@ -49,19 +50,13 @@ function buildCategoryPath(
     : `/${locale}/${category}`;
 }
 
-export default function ServicesPage() {
-  const pathname =
-    usePathname();
-
-  const locale =
-    getLocaleFromPath(
-      pathname
-    );
-
+export default async function ServicesPage() {
+  const locale = getLocaleFromPath((await headers()).get("x-moorish-public-pathname") || "/services");
   const t =
     getDictionary(locale);
 
   return (
+    <>
     <section data-track-component="services" data-track-view="services" className="mx-auto max-w-[1380px] px-5 py-20 xl:px-8">
       <p className="text-sm font-black uppercase tracking-[0.2em] text-orange-700">
         {t.servicesPage.eyebrow}
@@ -85,7 +80,7 @@ export default function ServicesPage() {
 
             const categoryContent = translationKey
               ? t.servicesPage.categories[translationKey]
-              : { label: categoryLabels[category], description: "Nightlife experiences, tables and exclusive club plans in Marrakech." };
+              : getCategoryContent(locale, "NIGHTCLUB");
 
             return (
               <Link
@@ -121,5 +116,7 @@ export default function ServicesPage() {
         )}
       </div>
     </section>
+    <PlanLinks locale={locale} />
+    </>
   );
 }

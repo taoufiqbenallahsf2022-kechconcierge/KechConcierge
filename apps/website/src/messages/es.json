@@ -136,6 +136,7 @@
     "openChat": "Abrir chat"
   },
   "footer": {
+    "guides": "Guías de viaje de Marrakech",
     "description": "Servicios privados de conserjería para alojamiento, transporte, gastronomía, actividades, bienestar y vida nocturna en Marrakech.",
     "slogan": "Marrakech, a través de una mirada marroquí.",
     "menu": "Explorar",
@@ -270,7 +271,7 @@
   "servicesPage": {
     "eyebrow": "Servicios",
     "title": "Todo lo que necesitas para tu estancia en Marrakech.",
-    "description": "Descubre villas, transporte, actividades, clubes de playa, restaurantes y opciones de bienestar.",
+    "description": "Organiza tu estancia en Marrakech con un conserje privado. Encuentra villas, traslados al aeropuerto, excursiones, clubes de playa, restaurantes y ocio nocturno.",
     "viewOptions": "Ver opciones",
     "categories": {
       "villa": {

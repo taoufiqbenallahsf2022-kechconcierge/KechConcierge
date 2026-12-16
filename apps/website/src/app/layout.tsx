@@ -4,6 +4,7 @@ import LayoutContent from "../components/LayoutContent";
 import TikTokPixel from "../components/TikTokPixel";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { languageAlternates } from "@/lib/seo-paths";
 import { getPageMetadata } from "@/lib/page-title";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,10 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (supported.includes(segments[0])) segments.shift();
   const basePath = `/${segments.join("/")}` || "/";
   const canonical = new URL(publicPathname, siteUrl).toString();
-  const languages = Object.fromEntries([
-    ["en", new URL(basePath, siteUrl).toString()],
-    ...supported.map((language) => [language, new URL(`/${language}${basePath === "/" ? "" : basePath}`, siteUrl).toString()]),
-  ]);
+  const languages = languageAlternates(siteUrl, basePath);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -90,6 +88,7 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
+              "@id": new URL("/#business", process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com").href,
               name: "Moorish Concierge",
               url: process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com",
               logo: new URL("/brand/original-m-mark.png", process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com").toString(),
@@ -115,11 +114,7 @@ export default async function RootLayout({
               name: "Moorish Concierge",
               url: process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com",
               inLanguage: ["en", "fr", "es", "pt", "it", "de"],
-              publisher: {
-                "@type": "Organization",
-                name: "Moorish Concierge",
-                logo: new URL("/brand/original-m-mark.png", process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com").toString(),
-              },
+              publisher: { "@id": new URL("/#business", process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com").href },
             }),
           }}
         />

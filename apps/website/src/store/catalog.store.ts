@@ -14,6 +14,7 @@ export type CatalogItem = {
   id: string;
   type: ProductType;
   uniqueCode: string;
+  slug?: string;
   order: number | null;
   thumbnail: string;
   thumbnailAlt: string;

@@ -1,0 +1,161 @@
+{
+  "heading": "Planifica tu estancia",
+  "advice": "Qué tener en cuenta",
+  "selection": "Ideas para tu viaje",
+  "more": "Más formas de organizar tu viaje",
+  "days": "días",
+  "day": "Día",
+  "build": "Diseña tu itinerario",
+  "eyebrow": "Unos días en Marrakech",
+  "pages": {
+    "luxury": {
+      "short": "Estancias de lujo",
+      "title": "Servicio de conserjería de lujo en Marrakech",
+      "intro": "Combina una villa privada, un coche con chófer y una cena en una azotea. Organizamos el viaje en torno a los momentos que quieres compartir.",
+      "steps": [
+        {
+          "title": "Elige bien la zona",
+          "body": "¿Golf al amanecer o cenas en el centro? Elige la villa según los trayectos más frecuentes y revisa la distribución de las habitaciones."
+        },
+        {
+          "title": "Reserva una noche especial",
+          "body": "Para conversar, busca una terraza tranquila. Para celebrar, prueba una cena con espectáculo. Cuéntanos qué música te gusta."
+        },
+        {
+          "title": "Deja una mañana libre",
+          "body": "Después de salir, disfruta de la piscina. Deja el vuelo en globo o la excursión a Imlil para otro día."
+        }
+      ]
+    },
+    "private": {
+      "short": "Conserjería privada",
+      "title": "Conserjería privada en Marrakech",
+      "intro": "¿Ya tienes hotel? Podemos ayudarte con una sola cena, un traslado o un cambio de planes de última hora.",
+      "steps": [
+        {
+          "title": "Empieza por lo pendiente",
+          "body": "Para cenar esta noche, indica la zona, la hora, el número de personas y el ambiente que buscas."
+        },
+        {
+          "title": "Coordina los trayectos",
+          "body": "Si tu riad está en una calle peatonal, pregunta por el acceso más cercano en coche para acordar dónde quedar con el chófer."
+        },
+        {
+          "title": "Piensa en una alternativa",
+          "body": "Dinos qué puedes cambiar. Cécile te propondrá opciones y, si lo deseas, Asmaa podrá ocuparse de la solicitud de reserva."
+        }
+      ]
+    },
+    "pool": {
+      "short": "Villas con piscina",
+      "title": "Alquiler de villas con piscina privada en Marrakech",
+      "intro": "Compara villas para unas vacaciones en familia o una escapada con amigos según los dormitorios, la terraza y la época del año.",
+      "steps": [
+        {
+          "title": "Cuenta las camas",
+          "body": "Tres parejas y seis amigos pueden necesitar una distribución muy distinta. Indica si viajan niños."
+        },
+        {
+          "title": "Pregunta por la climatización",
+          "body": "En invierno, consulta si se puede calentar la piscina, con qué antelación y a qué precio. En verano, busca zonas de sombra."
+        },
+        {
+          "title": "Compara el coste total",
+          "body": "Comparte fechas y presupuesto. Pregunta si el precio incluye limpieza, comidas o chófer."
+        }
+      ]
+    },
+    "nightlife": {
+      "short": "Vida nocturna VIP",
+      "title": "Discotecas y reservas de mesas VIP en Marrakech",
+      "intro": "Organiza la noche desde la cena hasta el regreso. Compara discotecas y elige una mesa para tu grupo.",
+      "steps": [
+        {
+          "title": "Empieza por la música",
+          "body": "Una cena con espectáculo reúne al grupo. Si os interesa un DJ, indica la fecha para consultar la programación."
+        },
+        {
+          "title": "Calcula el gasto por persona",
+          "body": "Pregunta qué incluye el consumo mínimo, a cuántas personas cubre y si hace falta un depósito."
+        },
+        {
+          "title": "Acordad un punto de encuentro",
+          "body": "Antes de entrar, decidid dónde os recogerá el chófer y si alguien necesita volver antes."
+        }
+      ]
+    },
+    "airport": {
+      "short": "Traslados al aeropuerto",
+      "title": "Traslados privados desde el aeropuerto de Marrakech",
+      "intro": "Organiza el trayecto desde el aeropuerto de Marrakech Menara hasta tu riad, hotel o villa según el número de pasajeros y el equipaje.",
+      "steps": [
+        {
+          "title": "Comparte los datos del vuelo",
+          "body": "Indica el número de vuelo y la hora local. Si aterrizas pasada la medianoche, usa la fecha de llegada del billete."
+        },
+        {
+          "title": "Calcula el espacio",
+          "body": "Cuenta maletas grandes, carritos y bolsas de golf. Indica también si necesitas sillas infantiles."
+        },
+        {
+          "title": "Prepara el último tramo",
+          "body": "Para un riad, pregunta por la puerta accesible más cercana. Para una villa, envía su ubicación en el mapa."
+        }
+      ]
+    },
+    "party": {
+      "short": "Despedidas de soltero y soltera",
+      "title": "Despedidas de soltero y soltera en Marrakech",
+      "intro": "Combina una villa, un día de beach club y una cena con amigos. Ajusta el fin de semana al presupuesto del grupo.",
+      "steps": [
+        {
+          "title": "Fijad un presupuesto común",
+          "body": "Separad alojamiento y transporte de las actividades opcionales. Agrupad los vuelos con horarios similares para compartir traslados."
+        },
+        {
+          "title": "Elegid dónde celebrar",
+          "body": "Consultad las normas de la villa sobre música e invitados. Un beach club puede ser el lugar ideal para la fiesta."
+        },
+        {
+          "title": "Organizad la noche",
+          "body": "Elegid una cena con espectáculo o una mesa en una discoteca. Reservad tiempo para cambiaros y acordad el regreso."
+        }
+      ]
+    },
+    "itinerary": {
+      "short": "3, 5 o 7 días",
+      "title": "Itinerarios por Marrakech en 3, 5 o 7 días",
+      "intro": "Compara una escapada a la medina con una semana que incluya el Atlas y Esauira. Elige el ritmo y adapta el viaje con Cécile.",
+      "steps": [
+        {
+          "title": "Primera toma de contacto",
+          "body": "Deja las maletas y pasea hasta Jemaa el-Fna. Cena cerca del alojamiento por si el vuelo se retrasa."
+        },
+        {
+          "title": "Zocos y Agafay",
+          "body": "Recorre los zocos por la mañana y sal después de comer para ver el atardecer en Agafay."
+        },
+        {
+          "title": "Una jornada en el Atlas",
+          "body": "Elige entre caminar por Imlil y comer junto al río en Ourika según las ganas de andar."
+        },
+        {
+          "title": "Día de piscina",
+          "body": "Descansa en una tumbona o elige un beach club con música antes de cenar en el centro."
+        },
+        {
+          "title": "Escapada a Esauira",
+          "body": "Dedica el día a la costa. Pasea por las murallas y las callejuelas antes de volver."
+        },
+        {
+          "title": "El palmeral",
+          "body": "Prueba una ruta en quad o en camello y despídete de la ciudad con una cena con música en directo."
+        },
+        {
+          "title": "Regreso sin prisas",
+          "body": "Desayuna cerca del riad y deja tiempo para recoger las maletas y llegar al punto de encuentro."
+        }
+      ]
+    }
+  }
+}

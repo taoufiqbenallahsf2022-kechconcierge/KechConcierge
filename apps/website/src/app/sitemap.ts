@@ -1,48 +1,36 @@
-import { isPublicProductType } from "@/lib/public-catalog";
 import type { MetadataRoute } from "next";
-import { apiBaseUrl, categoryByProductType } from "@/lib/product-seo";
+import { getEditorial } from "@/lib/editorial.server";
+import { guideIds, guidePath } from "@/lib/guides";
+import { planIds, planPath } from "@/lib/plans";
+import { connection } from "next/server";
+import { supportedLocales as languages } from "@/lib/catalog-api";
+import { publicCategories } from "@/lib/public-catalog";
+import { getProductRoutes } from "@/lib/product-index.server";
+import { languageAlternates, localizedUrl } from "@/lib/seo-paths";
 
-const routes = ["", "/about", "/services", "/contact", "/villas", "/transportation", "/beachclubs", "/nightclubs", "/experiences", "/restaurants", "/terms"];
-const languages = ["en", "fr", "de", "it", "pt", "es"] as const;
-type SeoIndexProduct = { type: string; uniqueCode: string; updatedAt: string };
-
-function localizedPath(language: string, path: string) {
-  return `${language === "en" ? "" : `/${language}`}${path || "/"}`;
-}
-
-function languageAlternates(siteUrl: string, path: string) {
-  return {
-    ...Object.fromEntries(languages.map((language) => [language, new URL(localizedPath(language, path), siteUrl).toString()])),
-    "x-default": new URL(localizedPath("en", path), siteUrl).toString(),
-  };
-}
+const routes = ["/", "/about", "/services", "/contact", "/terms", "/blog", ...guideIds.map(guidePath), ...planIds.map(planPath), ...publicCategories.map(p => `/${p.category}`)];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Resolve the API at runtime, including when it isn't reachable during a build.
+  await connection();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com";
-  const staticPages: MetadataRoute.Sitemap = routes.flatMap((route) => languages.map((language) => ({
-    url: new URL(localizedPath(language, route), siteUrl).toString(),
-    alternates: { languages: languageAlternates(siteUrl, route) },
-    changeFrequency: route === "" ? "daily" as const : "weekly" as const,
-    priority: route === "" ? 1 : route === "/terms" ? 0.3 : 0.8,
-  })));
-
-  try {
-    const response = await fetch(`${apiBaseUrl()}/api/products/seo-index`, { next: { revalidate: 300 } });
-    if (!response.ok) return staticPages;
-    const products = (await response.json()) as SeoIndexProduct[];
-    const productPages: MetadataRoute.Sitemap = products.flatMap((product) => {
-      const category = categoryByProductType[product.type];
-      if (!category || !isPublicProductType(product.type)) return [];
-      return languages.map((language) => ({
-        url: new URL(localizedPath(language, `/${category}/${product.uniqueCode}`), siteUrl).toString(),
-        alternates: { languages: languageAlternates(siteUrl, `/${category}/${product.uniqueCode}`) },
-        lastModified: new Date(product.updatedAt),
-        changeFrequency: "weekly" as const,
-        priority: 0.75,
-      }));
-    });
-    return [...staticPages, ...productPages];
-  } catch {
-    return staticPages;
+  const [index, editorial] = await Promise.all([getProductRoutes(), getEditorial("en")]);
+  if (editorial.unavailable) throw new Error("Cannot publish an incomplete editorial sitemap");
+  if (!index) throw new Error("Cannot publish an incomplete product sitemap");
+  const pages: MetadataRoute.Sitemap = [];
+  function add(path: string, lastModified?: Date) {
+    const alternates = { languages: languageAlternates(siteUrl, path) };
+    for (const locale of languages) {
+      pages.push({ url: localizedUrl(siteUrl, locale, path), alternates, lastModified });
+    }
   }
+  const published = new Map(editorial.pages.map(page => [
+    (page.kind === "blog" ? "/blog/" : "/services/") + page.slug, new Date(page.publishedAt),
+  ]));
+  for (const path of new Set([...routes, ...published.keys()])) add(path, published.get(path));
+  for (const { type, uniqueCode, updatedAt } of index.products) {
+    const category = publicCategories.find(p => p.type === type)?.category;
+    if (category) add(`/${category}/${encodeURIComponent(index.toSlug(type, uniqueCode))}`, new Date(updatedAt));
+  }
+  return pages;
 }

@@ -1,0 +1,116 @@
+{
+  "title": "Reiseführer für Marrakesch",
+  "intro": "Vom passenden Viertel bis zum freien Nachmittag. Hier finden Sie Ideen für Ihre Zeit in Marrakesch.",
+  "read": "Beitrag lesen",
+  "contents": "In diesem Beitrag",
+  "tip": "Unser Tipp",
+  "more": "Weiterlesen",
+  "plan": "Aufenthalt planen",
+  "example": "Preisbeispiel",
+  "person": "pro Person",
+  "table": "pro Tisch",
+  "note": "Prüfen Sie vor der Buchung den Preis für Ihren Termin, die Gästezahl und die enthaltenen Leistungen.",
+  "sources": "Quellen",
+  "articles": {
+    "trips": {
+      "category": "Tagesausflüge",
+      "title": "Welcher Tagesausflug ab Marrakesch passt zu Ihnen?",
+      "intro": "Vergleichen Sie Agafay, Ourika, Imlil und Essaouira nach Abfahrtszeit, Lust am Wandern und der Zeit, die Sie vor Ort verbringen möchten.",
+      "photo": "Agafay",
+      "sections": [
+        {
+          "title": "Agafay für einen späten Start",
+          "text": "Verbringen Sie den Vormittag in den Souks und erleben Sie, wie die steinigen Hügel von Agafay im Abendlicht ihre Farbe wechseln. Wer von hohen Sanddünen träumt, sollte mehrere Tage für eine Reise nach Merzouga einplanen. Entscheiden Sie vor der Absprache der Rückfahrt, ob Sie in Agafay zum Abendessen bleiben oder nur etwas zum Sonnenuntergang trinken möchten."
+        },
+        {
+          "title": "Ourika für ein Mittagessen am Fluss",
+          "text": "Ein langes Essen am Ufer kann der Höhepunkt eines Familienausflugs sein. Möchte ein Teil der Gruppe in Richtung der Wasserfälle von Setti Fatma wandern, fragen Sie nach dem Ausgangspunkt. Vereinbaren Sie ein Restaurant und eine Uhrzeit für das Wiedersehen."
+        },
+        {
+          "title": "Imlil zum Wandern im Hohen Atlas",
+          "text": "Wählen Sie Imlil, wenn die Wanderung im Mittelpunkt steht. Zwei gleich lange Strecken können sehr unterschiedlich anstrengend sein. Fragen Sie nach Höhenmetern, Gehzeit und einer kürzeren Variante. Beziehen Sie die Person mit der geringsten Wandererfahrung in die Wahl ein."
+        },
+        {
+          "title": "Essaouira für einen Tapetenwechsel",
+          "text": "Nehmen Sie sich einen ganzen Tag für den Atlantik. Beginnen Sie am Hafen, folgen Sie der Stadtmauer und lassen Sie den Nachmittag für die Gassen der Medina frei. Bei einer Tischreservierung in Marrakesch rechnen Sie rückwärts, um die Zeit am Meer abzuschätzen."
+        }
+      ],
+      "tip": "Wenn nur ein Tag frei ist, lassen Sie alle vor der Auswahl diesen Satz ergänzen. „Ich wäre enttäuscht, wenn wir … verpassen würden.“"
+    },
+    "areas": {
+      "category": "Stadtviertel",
+      "title": "Wo übernachten beim ersten Besuch in Marrakesch?",
+      "intro": "Medina, Guéliz, Hivernage oder Palmeraie? Denken Sie an Ihren ersten Morgen und an die Rückkehr vom Abendessen, um das richtige Viertel zu finden.",
+      "photo": "Villa Terracotta",
+      "sections": [
+        {
+          "title": "Medina für frühe Spaziergänge",
+          "text": "Wer gleich morgens die Souks erkunden möchte, kann sich nach einem Riad in der Altstadt umsehen. Die Nähe zum Jemaa el-Fna auf der Karte verrät wenig über die letzten Gassen zu Fuß. Fragen Sie gerade mit Gepäck oder Kinderwagen nach dem Weg ab dem nächsten Haltepunkt für Autos."
+        },
+        {
+          "title": "Guéliz für unterschiedliche Tagesrhythmen",
+          "text": "Stehen alle zu anderen Zeiten auf, bietet sich ein Café nahe der Unterkunft als Treffpunkt an. Frühaufsteher können Geschäfte oder Galerien erkunden, während die anderen frühstücken. Planen Sie für die Medina einen eigenen Teil des Tages ein."
+        },
+        {
+          "title": "Hivernage für lange Abende",
+          "text": "Wenn Essen und Musik Ihre Reise prägen, markieren Sie zuerst Ihre Ziele. Das Comptoir Darna und die Dachterrasse des Nobu sind zwei Anhaltspunkte für die Lage Ihres Hotels. Fragen Sie für eine ruhige Nacht nach Zimmern auf der abgewandten Seite."
+        },
+        {
+          "title": "Palmeraie für gemeinsame Zeit",
+          "text": "Eine Villa lohnt sich, wenn die Gruppe lange Vormittage zu Hause, gemeinsame Mahlzeiten und Nachmittage am Pool genießen möchte. Kalkulieren Sie für jeden Abend in der Stadt Hin- und Rückfahrt ein. Fragen Sie bei unterschiedlichen Rückkehrzeiten auch nach dem Preis für zwei Fahrzeuge."
+        }
+      ],
+      "tip": "Vergleichen Sie zwei Adressen anhand derselben drei Wege. Denken Sie an die Ankunft mit Gepäck, den Weg zu den Souks und die Rückfahrt vom spätesten Abendessen."
+    },
+    "clubs": {
+      "category": "Beachclubs",
+      "title": "Beachclubs in Marrakesch und ihre Preise für Tagesgäste",
+      "intro": "So vergleichen Sie Tageskarten, Liegen und Mindestumsatz für einen Tag am Pool und teilen die Kosten unter Freunden auf.",
+      "photo": "Café del Mar Marrakech",
+      "sections": [
+        {
+          "title": "Auf die Preiseinheit achten",
+          "text": "Eine Tageskarte gilt meist für eine Person. Ein gemeinsames Tagesbett kann als Tisch berechnet werden. Multiplizieren Sie zu viert den Einzelpreis mit vier. Fragen Sie vor dem Vergleich mit dem Bett, ob alle vier Eintritte im Preis enthalten sind oder dazukommen."
+        },
+        {
+          "title": "Miete und Verzehr unterscheiden",
+          "text": "Fragen Sie, welchen Anteil Sie für Speisen und Getränke einsetzen können. Die Miete bezahlt den Platz. Ein Mindestumsatz legt fest, wie viel Sie für anrechenbare Bestellungen mindestens zahlen. Klären Sie, ob die Anzahlung verrechnet wird und ob eine Servicegebühr anfällt."
+        },
+        {
+          "title": "Ein Rechenbeispiel für vier Gäste",
+          "text": "Angenommen, für den Tisch gelten 200 € Mindestumsatz. Bei anrechenbaren Bestellungen für 160 € zahlen Sie trotzdem 50 € pro Kopf. Bei 260 € sind es 65 € pro Kopf. Das Beispiel teilt die Rechnung gleichmäßig und lässt mögliche Kosten für Eintritt, Fahrt oder Service außen vor."
+        },
+        {
+          "title": "Den Platz aussuchen",
+          "text": "Für Gespräche beim Mittagessen sind die Standorte der Lautsprecher und der Schatten am Nachmittag interessant. Wer tanzen möchte, fragt nach dem Tagesprogramm. Klären Sie auch, wie lange der Platz bei einer verspäteten Ankunft freigehalten wird."
+        }
+      ],
+      "tip": "Bitten Sie um eine schriftliche Aufstellung für die Gruppe mit Eintritt, Verzehrguthaben, Handtüchern und Rückfahrt. So lassen sich die Kosten leichter teilen."
+    },
+    "dinner": {
+      "category": "Restaurants",
+      "title": "Dachterrasse oder Dinnershow in Marrakesch?",
+      "intro": "Vergleichen Sie den Sonnenuntergang im Nobu mit einer Dinnershow im Comptoir Darna oder Nouba und wählen Sie Tisch und Uhrzeit für Ihre Gruppe.",
+      "photo": "Nobu Marrakech",
+      "sections": [
+        {
+          "title": "Für den Sonnenuntergang die Terrasse angeben",
+          "text": "Fragen Sie im Nobu Marrakech ausdrücklich nach dem Rooftop Garden. Prüfen Sie die Uhrzeit des Sonnenuntergangs für Ihren Termin und kommen Sie etwas früher. Fragen Sie nach Tischen mit Aussicht und dem Ausweichort bei geschlossener Terrasse."
+        },
+        {
+          "title": "Für die Show die Tischzeit prüfen",
+          "text": "Das Comptoir Darna in Hivernage und das Nouba in Agdal kommen infrage. Fragen Sie nach dem Programm während Ihrer Tischzeit. Wenn Sie wegen der Show kommen, klären Sie Beginn, Dauer der Reservierung und Sicht auf die Bühne von allen Plätzen."
+        },
+        {
+          "title": "Für einen Geburtstag eine Pause finden",
+          "text": "An einer langen Tafel neben einem Lautsprecher ist eine Ansprache schwierig. Bitten Sie um eine gesellige Sitzordnung und eine Pause zwischen den Auftritten für die Torte. Klären Sie, ob Sie diese mitbringen dürfen, und nennen Sie besondere Ernährungswünsche bei der Menüanfrage."
+        },
+        {
+          "title": "Für beides mit einem Drink beginnen",
+          "text": "Erwägen Sie einen Aperitif auf der Terrasse und eine einzige Tischreservierung zum Essen. Fragen Sie, ob ein Besuch nur für Getränke möglich ist. Planen Sie Zeit fürs Bezahlen, den Weg zum Fahrer und die Fahrt ein. Verlangt die Terrasse ein Essen, besuchen Sie sie an einem anderen Abend."
+        }
+      ],
+      "tip": "Nennen Sie dem Restaurant einen konkreten Wunsch. „Wir sind sechs Personen und möchten alle vom Tisch aus die Show sehen“ lässt sich vorab prüfen."
+    }
+  }
+}
