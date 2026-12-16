@@ -4,7 +4,13 @@ import { interactionHeaders, trackInteraction } from "@/lib/interactions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bot, History, MessageSquarePlus, Send, X } from "lucide-react";
 import { CecileAvatar } from "@/components/chat/CecileAvatar";
-import { usePathname, useRouter } from "next/navigation";
+import { publicCategories } from "@/lib/public-catalog";
+import { getCategoryContent } from "@/lib/catalog-api";
+import { guideIds } from "@/lib/guides";
+import guideDrafts from "@/content/guides/drafts.json";
+import { planIds } from "@/lib/plans";
+import drafts from "@/content/plans/drafts.json";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { getLocaleFromPath, type Locale } from "@/lib/i18n";
 import { useAuthStore } from "@/store/auth.store";
 import { getVisitorId, getVisitorJourneyId } from "@/lib/visitor";
@@ -49,6 +55,15 @@ function chatIdFromPath(pathname: string) {
   return chatIndex >= 0 ? segments[chatIndex + 1] ?? null : null;
 }
 
+const guideRequest = {
+  "en": "Could you help me choose between the {category} options in Marrakech?",
+  "fr": "Pouvez-vous me conseiller à Marrakech dans la catégorie « {category} » ?",
+  "es": "¿Me ayudas a elegir entre las opciones de «{category}» en Marrakech?",
+  "it": "Mi aiuti a scegliere tra le proposte della categoria «{category}» a Marrakech?",
+  "pt": "Pode ajudar-me a escolher entre as opções de «{category}» em Marraquexe?",
+  "de": "Können Sie mich in Marrakesch zum Thema „{category}“ beraten?"
+};
+
 export default function ChatPage() {
   const pathname = usePathname();
   const router = useRouter();
@@ -58,7 +73,18 @@ export default function ChatPage() {
   const { accessToken, hasRestoredAuth, restoreAuth } = useAuthStore();
   const [chats, setChats] = useState<Chat[]>([]);
   const [activeChat, setActiveChat] = useState<Chat | null>(null);
-  const [message, setMessage] = useState("");
+  const params = useSearchParams();
+  const [message, setMessage] = useState(() => {
+    if (routeChatId) return "";
+    const guide = guideIds.find(id => id === params.get("guide"));
+    if (guide) return guideDrafts[locale][guide];
+    const category = publicCategories.find(item => item.category === params.get("topic"));
+    if (category) return guideRequest[locale].replace("{category}", getCategoryContent(locale, category.type).label);
+    const plan = planIds.find(id => id === params.get("plan"));
+    if (!plan) return "";
+    const days = params.get("days");
+    return drafts[locale][plan].replace("{days}", days === "3" || days === "5" ? days : "7");
+  });
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -246,7 +272,7 @@ export default function ChatPage() {
     <div className="border-b border-orange-100 p-5">
       <h2 className="hidden text-xl font-black text-zinc-900 lg:block">Moorish Concierge</h2>
       <p className="mt-1 hidden text-sm text-zinc-500 lg:block">{t.conversations}</p>
-      <button onClick={() => { setHistoryOpen(false); router.push(localizedChatPath()); }} className="flex w-full items-center justify-center gap-2 rounded-xl border border-orange-200 px-3 py-2 text-sm font-bold text-orange-700 hover:bg-orange-50 lg:mt-4">
+      <button onClick={() => { setHistoryOpen(false); setMessage(""); router.push(localizedChatPath()); }} className="flex w-full items-center justify-center gap-2 rounded-xl border border-orange-200 px-3 py-2 text-sm font-bold text-orange-700 hover:bg-orange-50 lg:mt-4">
         <MessageSquarePlus size={16} /> {t.newChat}
       </button>
     </div>
@@ -314,7 +340,7 @@ export default function ChatPage() {
 
           <div className="shrink-0 border-t border-orange-100 bg-white p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:p-4">
             <div data-track-form="chat" data-track-component="chat" className="mx-auto flex max-w-4xl items-end gap-3">
-              <textarea data-track-field="message" value={message} onChange={(event) => onMessageChange(event.target.value)} placeholder={t.placeholder} rows={1} maxLength={5000} className="max-h-40 min-h-[52px] flex-1 resize-none rounded-2xl border border-zinc-200 px-4 py-3 outline-none focus:border-orange-500" onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void sendMessage(); } }} />
+              <textarea data-track-field="message" value={message} onChange={(event) => onMessageChange(event.target.value)} placeholder={t.placeholder} rows={message.length > 45 ? 3 : 1} maxLength={5000} className="max-h-40 min-h-[52px] flex-1 resize-none rounded-2xl border border-zinc-200 px-4 py-3 outline-none focus:border-orange-500" onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void sendMessage(); } }} />
               <button onClick={() => void sendMessage()} disabled={sending || !message.trim()} aria-label={t.placeholder} className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-orange-600 text-white transition hover:bg-orange-700 disabled:opacity-50"><Send size={18} /></button>
             </div>
           </div>

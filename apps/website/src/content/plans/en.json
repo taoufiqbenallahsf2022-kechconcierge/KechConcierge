@@ -1,0 +1,161 @@
+{
+  "heading": "Plan your stay",
+  "advice": "What to consider",
+  "selection": "Explore the collection",
+  "more": "More ways to plan",
+  "days": "days",
+  "day": "Day",
+  "build": "Build your itinerary",
+  "eyebrow": "A few days in Marrakech",
+  "pages": {
+    "luxury": {
+      "short": "Luxury stays",
+      "title": "Luxury concierge in Marrakech",
+      "intro": "Pair a private villa with a chauffeur, a rooftop dinner and a trip to the Atlas. We plan your stay around the moments you want to share.",
+      "steps": [
+        {
+          "title": "Choose a base for the whole group",
+          "body": "Early tee times or long dinners in town? Decide where you’ll spend most of your time before choosing a villa. Ask for a bedroom layout if couples and children are sharing."
+        },
+        {
+          "title": "Pick one special evening",
+          "body": "Choose a rooftop for conversation or a dinner show for a celebration. Tell us the occasion and the music you like so we can suggest a table that fits."
+        },
+        {
+          "title": "Leave room for a slow morning",
+          "body": "After a late night, keep the pool to yourselves. Put a sunrise flight or a trip to Imlil on a different day and plan your driver around it."
+        }
+      ]
+    },
+    "private": {
+      "short": "Private concierge",
+      "title": "Private concierge services in Marrakech",
+      "intro": "Already booked your hotel? Ask for help with a single dinner, a driver or a last-minute change of plans. Start with the part you still need.",
+      "steps": [
+        {
+          "title": "Start with one request",
+          "body": "For a dinner tonight, share your neighbourhood, group size and preferred time. A quiet terrace and a lively dinner show call for very different tables."
+        },
+        {
+          "title": "Connect the details",
+          "body": "If your riad is on a pedestrian street, ask your host for the nearest car access. Use that meeting point for both pickup and return."
+        },
+        {
+          "title": "Keep a second choice",
+          "body": "Tell us which detail is fixed and where you can be flexible. Cécile can suggest alternatives. Asmaa can follow up on a booking request with your permission."
+        }
+      ]
+    },
+    "pool": {
+      "short": "Pool villas",
+      "title": "Marrakech villa rentals with a private pool",
+      "intro": "Compare private pool villas for a family holiday or a weekend with friends. Start with the bedrooms, outdoor space and the season you’ll be visiting.",
+      "steps": [
+        {
+          "title": "Count beds as well as bedrooms",
+          "body": "Six guests could be three couples or six friends who each need a bed. Give us the breakdown, including children, so we can narrow the shortlist."
+        },
+        {
+          "title": "Ask about the pool in your season",
+          "body": "A private pool may be unheated. For cooler months, ask about heating, how early to request it and any extra cost. For summer, look for shade around the terrace."
+        },
+        {
+          "title": "Compare the whole stay",
+          "body": "Share your dates and total budget. Ask which services are included and whether housekeeping, meals or a driver would change the price."
+        }
+      ]
+    },
+    "nightlife": {
+      "short": "VIP nightlife",
+      "title": "Marrakech nightlife and VIP table reservations",
+      "intro": "Plan a night out from dinner to the dance floor. Compare clubs, discuss VIP table options and organise a ride home for your group.",
+      "steps": [
+        {
+          "title": "Choose the music first",
+          "body": "A dinner show gives everyone a shared start. If the DJ is the main draw, share your preferred style and date so the team can check that night’s programme."
+        },
+        {
+          "title": "Price the table for your group",
+          "body": "Ask what the minimum spend covers, how many guests it includes and whether a deposit is required. Share your total budget and the number of people attending."
+        },
+        {
+          "title": "Agree on a pickup point",
+          "body": "Choose a meeting place outside the club before you go in. If some friends may leave earlier, plan a separate return for them."
+        }
+      ]
+    },
+    "airport": {
+      "short": "Airport transfers",
+      "title": "Marrakech airport transfers with a private driver",
+      "intro": "Plan a private transfer from Marrakech Menara Airport to a riad, hotel or villa. Match the vehicle to your passengers and luggage.",
+      "steps": [
+        {
+          "title": "Share your flight details",
+          "body": "Send the flight number, arrival date and scheduled local time. If you land after midnight, use the date shown for arrival on your ticket."
+        },
+        {
+          "title": "Match the car to your luggage",
+          "body": "Tell us how many large cases, pushchairs or golf bags you’re bringing. A van can be a better fit than a full car. Mention any child seats you need."
+        },
+        {
+          "title": "Check the last stretch",
+          "body": "For a medina riad, ask the host for the nearest accessible gate. For a villa outside town, share a map pin as well as the property name."
+        }
+      ]
+    },
+    "party": {
+      "short": "Stag & hen weekends",
+      "title": "Stag and hen parties in Marrakech",
+      "intro": "Plan a bachelor or bachelorette weekend with a group villa, beach club, dinner and a night out. Set a budget everyone can join in on.",
+      "steps": [
+        {
+          "title": "Set a shared budget",
+          "body": "Separate accommodation and transfers from optional extras. If friends arrive on different flights, group the pickups before splitting the cost."
+        },
+        {
+          "title": "Choose where to celebrate",
+          "body": "Some villas restrict visitors, music and events. Check the house rules first. A beach club can host the lively part of the day while the villa stays quiet."
+        },
+        {
+          "title": "Give the evening a rhythm",
+          "body": "Pick one main event, such as a dinner show or a club table. Leave time to change and arrange the return ride before the group heads out."
+        }
+      ]
+    },
+    "itinerary": {
+      "short": "3, 5 or 7 days",
+      "title": "Marrakech itineraries for 3, 5 or 7 days",
+      "intro": "Compare a long weekend in the medina with a longer stay including the Atlas Mountains and Essaouira. Choose a pace and adapt it with Cécile.",
+      "steps": [
+        {
+          "title": "Arrive and find your bearings",
+          "body": "Drop your bags, walk towards Jemaa el-Fna and finish on a rooftop. Keep dinner close to your accommodation in case your flight runs late."
+        },
+        {
+          "title": "Explore the souks and Agafay",
+          "body": "Browse the medina in the morning. After lunch, head towards the rocky landscape of Agafay for sunset. Agree on the return time with your driver."
+        },
+        {
+          "title": "Head into the Atlas",
+          "body": "Choose Imlil for a mountain walk or Ourika for a riverside lunch. Share how far you want to walk before choosing your route."
+        },
+        {
+          "title": "Spend a day by the pool",
+          "body": "Choose a quiet sunbed or a beach club with music. Return to the villa to change before a dinner show in town."
+        },
+        {
+          "title": "Take the road to Essaouira",
+          "body": "Leave the whole day for the coast. Walk the ramparts, stop for lunch and explore the lanes before heading back to Marrakech."
+        },
+        {
+          "title": "See the Palmeraie",
+          "body": "Try a quad or camel ride, then keep the afternoon free for the pool. For a final evening together, choose a restaurant with live music."
+        },
+        {
+          "title": "Keep departure simple",
+          "body": "Have breakfast near your riad or villa. Allow time to collect bags and reach your pickup point before your airport transfer."
+        }
+      ]
+    }
+  }
+}

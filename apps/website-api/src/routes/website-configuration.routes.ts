@@ -1,7 +1,9 @@
+import editorialRouter from "./editorial.routes";
 import { Router } from "express";
 import { prisma } from "../config/prisma";
 
 const router = Router();
+router.use("/editorial", editorialRouter);
 router.get("/product-ctas", async (_req, res, next) => {
   try {
     const config = await prisma.websiteConfiguration.findUnique({ where: { id: "primary" }, select: { productCtas: true } });

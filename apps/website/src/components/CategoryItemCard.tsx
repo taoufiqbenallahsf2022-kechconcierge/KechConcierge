@@ -58,7 +58,7 @@ function buildProductPath(
     categoryPaths[item.type];
 
   const basePath =
-    `/${category}/${item.uniqueCode}`;
+    `/${category}/${encodeURIComponent(item.slug ?? item.uniqueCode)}`;
 
   return locale === "en"
     ? basePath

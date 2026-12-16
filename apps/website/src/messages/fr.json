@@ -136,6 +136,7 @@
     "openChat": "Ouvrir le chat"
   },
   "footer": {
+    "guides": "Guides de voyage à Marrakech",
     "description": "Services de conciergerie privée pour les séjours, transports, restaurants, activités, bien-être et vie nocturne à Marrakech.",
     "slogan": "Marrakech, à travers un regard marocain.",
     "menu": "Explorer",
@@ -270,7 +271,7 @@
   "servicesPage": {
     "eyebrow": "Services",
     "title": "Tout ce dont vous avez besoin pour votre séjour à Marrakech.",
-    "description": "Découvrez nos villas, transports, activités, beach clubs, restaurants et options bien-être.",
+    "description": "Préparez votre séjour à Marrakech avec notre conciergerie privée. Villas, transferts aéroport, excursions, beach clubs, restaurants et sorties.",
     "viewOptions": "Voir les options",
     "categories": {
       "villa": {

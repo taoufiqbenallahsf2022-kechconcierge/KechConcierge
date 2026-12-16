@@ -1,0 +1,116 @@
+{
+  "title": "Guias de viagem de Marraquexe",
+  "intro": "Onde ficar, que mesa pedir e como aproveitar uma tarde livre em Marraquexe.",
+  "read": "Ler o guia",
+  "contents": "Neste guia",
+  "tip": "A nossa sugestão",
+  "more": "Continue a ler",
+  "plan": "Planeie a estadia",
+  "example": "Exemplo de preços",
+  "person": "por pessoa",
+  "table": "por mesa",
+  "note": "Antes de reservar, confirme o preço na data escolhida, o número de pessoas abrangidas e o que está incluído.",
+  "sources": "Fontes",
+  "articles": {
+    "trips": {
+      "category": "Excursões",
+      "title": "Que excursão escolher a partir de Marraquexe?",
+      "intro": "Compare Agafay, Ourika, Imlil e Essaouira consoante a hora de partida, a vontade de caminhar e o tempo que quer passar no destino.",
+      "photo": "Agafay",
+      "sections": [
+        {
+          "title": "Agafay para sair depois de almoço",
+          "text": "Passe a manhã nos souks e chegue às colinas pedregosas de Agafay a tempo de ver as cores mudar ao pôr do sol. Se sonha com grandes dunas de areia, considere uma viagem de vários dias a Merzouga. Em Agafay, decida se quer ficar para jantar ou só para um aperitivo antes de combinar o regresso."
+        },
+        {
+          "title": "Ourika para um almoço junto ao rio",
+          "text": "Um almoço demorado à beira do rio pode ser o ponto alto do passeio em família. Se parte do grupo quiser caminhar até às cascatas de Setti Fatma, pergunte onde começa o trilho. Escolham um restaurante e uma hora para se voltarem a encontrar."
+        },
+        {
+          "title": "Imlil para caminhar no Alto Atlas",
+          "text": "Escolha Imlil se a caminhada for a razão da viagem. Dois percursos com a mesma extensão podem exigir esforços diferentes. Pergunte pelo desnível, pelo tempo a pé e por uma alternativa mais curta. Inclua na decisão quem tem menos experiência."
+        },
+        {
+          "title": "Essaouira para mudar de ares",
+          "text": "Dedique um dia inteiro ao Atlântico. Comece no porto, percorra as muralhas e deixe a tarde para as ruelas da medina. Se tiver jantar marcado em Marraquexe, faça as contas a partir dessa hora para saber quanto tempo terá junto ao mar."
+        }
+      ],
+      "tip": "Se só tiverem um dia livre, peçam a cada pessoa que complete a frase «Teria pena de voltar sem ter visto…» antes de comparar as excursões."
+    },
+    "areas": {
+      "category": "Bairros",
+      "title": "Onde ficar em Marraquexe na primeira visita",
+      "intro": "Medina, Guéliz, Hivernage ou Palmeraie? Imagine a primeira manhã e o regresso depois do jantar para escolher o seu bairro em Marraquexe.",
+      "photo": "Villa Terracotta",
+      "sections": [
+        {
+          "title": "A medina para passear de manhã",
+          "text": "Para explorar os souks logo ao acordar, procure um riad na cidade antiga. Uma morada perto de Jemaa el-Fna pouco revela sobre as últimas ruelas a pé. Peça o percurso desde o ponto onde o carro pode parar, sobretudo se levar malas ou um carrinho de bebé."
+        },
+        {
+          "title": "Guéliz para seguir ritmos diferentes",
+          "text": "Se cada pessoa acorda à sua hora, marquem encontro num café perto do alojamento. Quem acorda cedo pode visitar lojas ou galerias enquanto os outros tomam o pequeno-almoço. Reservem outro momento do dia para a medina."
+        },
+        {
+          "title": "Hivernage para sair à noite",
+          "text": "Se os jantares e a música orientam a viagem, assinale primeiro os locais no mapa. O Comptoir Darna e o terraço do Nobu são duas referências para situar o hotel. Para dormir com sossego, pergunte quais os quartos virados para o lado mais tranquilo."
+        },
+        {
+          "title": "A Palmeraie para estar em grupo",
+          "text": "Uma villa faz sentido se quiserem desfrutar de manhãs calmas, almoços demorados e tardes na piscina. Contem com uma ida e volta à cidade por cada saída. Peçam também o preço de dois veículos se pensarem regressar a horas diferentes."
+        }
+      ],
+      "tip": "Compare duas moradas nos mesmos três trajetos. Pense na chegada com bagagem, na manhã nos souks e no regresso do jantar que termina mais tarde."
+    },
+    "clubs": {
+      "category": "Beach clubs",
+      "title": "Preços e passes diários nos beach clubs de Marraquexe",
+      "intro": "Compare entradas, espreguiçadeiras e consumo mínimo para perceber quanto custa um dia na piscina e dividir a conta entre amigos.",
+      "photo": "Café del Mar Marrakech",
+      "sections": [
+        {
+          "title": "Veja a que corresponde o preço",
+          "text": "O passe diário costuma ser por pessoa. Uma cama partilhada pode surgir com preço por mesa. Se forem quatro, multipliquem a entrada individual por quatro. Antes de comparar com a cama, confirmem se inclui as quatro entradas ou se são pagas à parte."
+        },
+        {
+          "title": "Distinga aluguer e consumo",
+          "text": "Pergunte quanto do pagamento pode usar em comida e bebidas. O aluguer paga o espaço. O consumo mínimo fixa o valor a gastar nos produtos abrangidos. Verifique se o sinal é descontado na conta e se o serviço é cobrado à parte."
+        },
+        {
+          "title": "Faça as contas para quatro",
+          "text": "Imagine uma mesa com consumo mínimo de 200 €. Se pedirem 160 € em produtos abrangidos, continuam a pagar 50 € por pessoa. Com pedidos de 260 €, são 65 € a cada um. O exemplo divide a conta em partes iguais e exclui eventuais custos de entrada, transporte ou serviço."
+        },
+        {
+          "title": "Escolha o lugar",
+          "text": "Para almoçar e conversar, pergunte onde ficam as colunas e quanta sombra há à tarde. Para dançar, confirme o programa do dia. Verifique até que horas guardam a cama se um carro se atrasar."
+        }
+      ],
+      "tip": "Peça um resumo escrito para todo o grupo com entradas, crédito para consumo, toalhas e transporte de regresso. Será mais simples dividir as despesas."
+    },
+    "dinner": {
+      "category": "Restaurantes",
+      "title": "Terraço ou jantar com espetáculo em Marraquexe?",
+      "intro": "Compare o pôr do sol no Nobu com um jantar com espetáculo no Comptoir Darna ou no Nouba. Escolha a mesa e a hora certas para o grupo.",
+      "photo": "Nobu Marrakech",
+      "sections": [
+        {
+          "title": "Para o pôr do sol, indique o terraço",
+          "text": "No Nobu Marrakech, peça o Rooftop Garden. Consulte a hora do pôr do sol para a data e chegue com tempo para se instalar. Pergunte que mesas têm vista e onde se realiza o jantar se o terraço fechar."
+        },
+        {
+          "title": "Para o espetáculo, confirme o turno",
+          "text": "O Comptoir Darna no Hivernage e o Nouba em Agdal são duas opções. Pergunte pelo programa do seu turno. Se vai pelo espetáculo, confirme a hora de início, quanto tempo pode ficar à mesa e se todos conseguem ver o palco."
+        },
+        {
+          "title": "Para um aniversário, procure uma pausa",
+          "text": "Uma mesa comprida junto a uma coluna dificulta um brinde. Peça uma disposição que facilite a conversa e uma pausa entre atuações para o bolo. Confirme se pode trazer o bolo e indique restrições alimentares ao pedir a ementa."
+        },
+        {
+          "title": "Para combinar os dois, comece por um copo",
+          "text": "Considere um aperitivo no terraço seguido de uma única reserva para jantar. Verifique se pode ir só tomar um copo. Deixe tempo para pagar, encontrar o motorista e atravessar a cidade. Se o terraço exigir jantar, guarde-o para outra noite."
+        }
+      ],
+      "tip": "Dê ao restaurante uma prioridade concreta. «Somos seis e gostaríamos de ver o espetáculo da mesa» é um pedido que a equipa pode verificar."
+    }
+  }
+}

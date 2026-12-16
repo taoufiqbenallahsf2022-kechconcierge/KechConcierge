@@ -136,6 +136,7 @@
     "openChat": "Chat öffnen"
   },
   "footer": {
+    "guides": "Reiseführer für Marrakesch",
     "description": "Private Concierge-Services für Unterkünfte, Transport, Gastronomie, Aktivitäten, Wellness und Nachtleben in Marrakesch.",
     "slogan": "Marrakesch, mit marokkanischem Blick.",
     "menu": "Entdecken",
@@ -270,7 +271,7 @@
   "servicesPage": {
     "eyebrow": "Services",
     "title": "Alles, was Sie für Ihren Aufenthalt in Marrakesch benötigen.",
-    "description": "Entdecken Sie Villen, Transport, Aktivitäten, Beachclubs, Restaurants und Wellness-Angebote.",
+    "description": "Planen Sie Ihre Reise nach Marrakesch mit privatem Concierge-Service. Entdecken Sie Villen, Flughafentransfers, Ausflüge, Beachclubs, Restaurants und Nachtleben.",
     "viewOptions": "Optionen ansehen",
     "categories": {
       "villa": {

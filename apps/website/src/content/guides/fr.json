@@ -1,0 +1,116 @@
+{
+  "title": "Guides de voyage à Marrakech",
+  "intro": "Quel quartier choisir, où dîner et que faire d’un après-midi libre ? Nos conseils pour organiser votre séjour à Marrakech.",
+  "read": "Lire le guide",
+  "contents": "Au sommaire",
+  "tip": "Notre conseil",
+  "more": "À lire aussi",
+  "plan": "Préparer votre séjour",
+  "example": "Exemple de tarifs",
+  "person": "par personne",
+  "table": "par table",
+  "note": "Avant de réserver, vérifiez le tarif à la date souhaitée, le nombre de personnes et les prestations comprises.",
+  "sources": "Sources",
+  "articles": {
+    "trips": {
+      "category": "Excursions",
+      "title": "Quelle excursion choisir au départ de Marrakech ?",
+      "intro": "Agafay, Ourika, Imlil ou Essaouira ? Comparez les sorties selon votre heure de départ, votre envie de marcher et le temps à passer sur place.",
+      "photo": "Agafay",
+      "sections": [
+        {
+          "title": "Agafay pour partir l’après-midi",
+          "text": "Gardez la matinée pour les souks et rejoignez les collines pierreuses d’Agafay pour les dernières lueurs du jour. Les couleurs changent à mesure que le soleil descend. Vous rêvez de grandes dunes de sable ? Prévoyez plutôt plusieurs jours vers Merzouga. À Agafay, choisissez entre un verre au coucher du soleil et un dîner sur place avant de fixer l’heure du retour."
+        },
+        {
+          "title": "L’Ourika pour déjeuner au bord de l’eau",
+          "text": "Le déjeuner au bord de la rivière peut suffire à faire le bonheur de toute la famille. Si quelques personnes souhaitent marcher vers les cascades de Setti Fatma, demandez où commence le sentier. Convenez d’un restaurant et d’une heure pour vous retrouver."
+        },
+        {
+          "title": "Imlil pour marcher dans le Haut Atlas",
+          "text": "À Imlil, le plaisir est dans la marche. Deux balades de même longueur peuvent demander des efforts très différents. Demandez le dénivelé, le temps de marche et une variante plus courte. Choisissez avec la personne du groupe qui randonne le moins souvent."
+        },
+        {
+          "title": "Essaouira pour changer d’air",
+          "text": "Consacrez une journée entière à l’Atlantique. Commencez par le port, longez les remparts puis flânez dans les ruelles de la médina. Si vous avez réservé une table à Marrakech le soir, partez de cette contrainte pour calculer le temps qui vous restera face à la mer."
+        }
+      ],
+      "tip": "Si vous n’avez qu’une journée libre, demandez à chacun de compléter la phrase « Je serais déçu de repartir sans avoir vu… » avant de choisir."
+    },
+    "areas": {
+      "category": "Quartiers",
+      "title": "Où loger à Marrakech pour un premier séjour ?",
+      "intro": "Médina, Guéliz, Hivernage ou Palmeraie ? Imaginez votre premier matin et votre retour après le dîner pour choisir le bon quartier à Marrakech.",
+      "photo": "Villa Terracotta",
+      "sections": [
+        {
+          "title": "La médina pour flâner dès le matin",
+          "text": "Pour vous promener dans les souks au réveil, regardez les riads de la vieille ville. Une adresse près de Jemaa el-Fna ne dit pas combien de ruelles il reste à parcourir à pied. Demandez le trajet depuis le dernier accès en voiture, surtout avec des valises ou une poussette."
+        },
+        {
+          "title": "Guéliz pour vivre à son rythme",
+          "text": "Dans un groupe où chacun se lève à une heure différente, un café près de l’hôtel fait un bon point de rendez-vous. Les lève-tôt peuvent faire un tour dans les boutiques ou les galeries pendant que les autres déjeunent. Gardez ensuite une plage horaire pour la médina."
+        },
+        {
+          "title": "L’Hivernage pour les soirées",
+          "text": "Si vous venez pour les dîners et la musique, placez d’abord vos adresses sur une carte. Le Comptoir Darna et le rooftop du Nobu donnent deux repères pour situer votre hôtel. Pour dormir au calme, demandez quelles chambres donnent à l’opposé des lieux animés."
+        },
+        {
+          "title": "La Palmeraie pour se retrouver",
+          "text": "Une villa prend tout son sens si vous comptez y passer de longues matinées, déjeuner ensemble et profiter de la piscine. Prévoyez un aller-retour en ville pour chaque sortie. Chiffrez aussi un second véhicule si le groupe rentre en deux temps."
+        }
+      ],
+      "tip": "Comparez deux hébergements sur trois trajets précis. Pensez à l’arrivée avec les bagages, au départ pour les souks et au retour de votre dîner le plus tardif."
+    },
+    "clubs": {
+      "category": "Beach clubs",
+      "title": "Prix des beach clubs à Marrakech et pass journée",
+      "intro": "Entrée, lit de jour ou minimum de consommation ? Voici comment comparer les tarifs et partager les frais d’une journée au bord de la piscine.",
+      "photo": "Café del Mar Marrakech",
+      "sections": [
+        {
+          "title": "Vérifiez l’unité du tarif",
+          "text": "Un pass journée est généralement affiché par personne. Un lit partagé peut être facturé par table. À quatre, multipliez le prix du pass par quatre. Avant de comparer ce montant au tarif du lit, vérifiez si les quatre entrées sont comprises ou facturées en plus."
+        },
+        {
+          "title": "Distinguez location et consommation",
+          "text": "Demandez quelle part du paiement peut servir à commander à boire ou à manger. La location paie l’emplacement. Le minimum de consommation fixe un seuil de dépenses sur certaines commandes. Vérifiez si l’acompte est déduit de la note et si le service s’ajoute."
+        },
+        {
+          "title": "Faites le calcul à quatre",
+          "text": "Imaginez un minimum de consommation de 200 € pour la table. Avec 160 € de commandes éligibles, chacun paie tout de même 50 €. Avec 260 €, comptez 65 € par personne. Cet exemple suppose un partage égal, hors éventuels frais d’entrée, de transport ou de service."
+        },
+        {
+          "title": "Choisissez votre emplacement",
+          "text": "Pour déjeuner en discutant, renseignez-vous sur les enceintes et l’ombre l’après-midi. Pour faire la fête, demandez le programme du jour. Vérifiez jusqu’à quelle heure le lit reste réservé si une voiture arrive en retard."
+        }
+      ],
+      "tip": "Demandez un récapitulatif écrit pour tout le groupe avec les entrées, le crédit éventuel, les serviettes et le trajet retour. Les comptes seront plus simples."
+    },
+    "dinner": {
+      "category": "Restaurants",
+      "title": "Rooftop ou dîner-spectacle à Marrakech ?",
+      "intro": "Coucher de soleil au Nobu, dîner-spectacle au Comptoir Darna ou au Nouba ? Choisissez l’horaire et la table qui conviennent à votre groupe.",
+      "photo": "Nobu Marrakech",
+      "sections": [
+        {
+          "title": "Pour le coucher de soleil, précisez la terrasse",
+          "text": "Au Nobu Marrakech, demandez le Rooftop Garden. Consultez l’heure du coucher du soleil et prévoyez le temps de vous installer. Demandez quelles tables offrent une vue et où se déroule le dîner si la terrasse ferme."
+        },
+        {
+          "title": "Pour le spectacle, vérifiez le service",
+          "text": "Le Comptoir Darna à l’Hivernage et le Nouba à l’Agdal sont deux pistes. Demandez le programme du service qui vous intéresse. Si vous venez pour le spectacle, vérifiez son heure de début, la durée de la réservation et la visibilité depuis chaque place."
+        },
+        {
+          "title": "Pour un anniversaire, ménagez un temps calme",
+          "text": "Une grande tablée à côté d’une enceinte complique les discours. Demandez une disposition qui facilite les échanges et une pause entre deux numéros pour le gâteau. Vérifiez si vous pouvez l’apporter et signalez les régimes alimentaires en demandant le menu."
+        },
+        {
+          "title": "Pour profiter des deux, commencez par un verre",
+          "text": "Envisagez un apéritif en terrasse puis un seul dîner. Vérifiez qu’on peut venir juste pour boire un verre. Laissez le temps de régler, de retrouver le chauffeur et de traverser la ville. Si le rooftop impose un repas, gardez-le pour un autre soir."
+        }
+      ],
+      "tip": "Précisez votre priorité dès la demande. « Nous sommes six et aimerions tous voir le spectacle depuis la table » donne à l’équipe un point concret à vérifier."
+    }
+  }
+}

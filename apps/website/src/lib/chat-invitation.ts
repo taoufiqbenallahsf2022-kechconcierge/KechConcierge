@@ -1,3 +1,5 @@
+import { guideBySlug, guides } from "./guides";
+import { planBySlug, plans } from "./plans";
 import type { Locale } from "./i18n";
 
 export const CHAT_INVITATION_SESSION_KEY = "moorish.cecile-invitation.v1";
@@ -21,6 +23,14 @@ export type InvitationTopic = "general" | "villas" | "beachclubs" | "nightclubs"
 export function invitationTopic(pathname: string): InvitationTopic | null {
   const path = pathname.replace(/^\/(en|fr|es|pt|it|de)(?=\/|$)/, "");
   const category = path.split("/").filter(Boolean)[0] ?? "";
+  if (category === "blog") {
+    const guide = guideBySlug(path.split("/")[2]);
+    return guide ? guides[guide].topic as InvitationTopic : path === "/blog" ? "general" : null;
+  }
+  if (category === "services") {
+    const plan = planBySlug(path.split("/")[2]);
+    if (plan) return plans[plan].topic as InvitationTopic;
+  }
   if (["", "services", "about"].includes(category)) return "general";
   if (["villas", "beachclubs", "nightclubs", "transportation", "restaurants"].includes(category)) return category as InvitationTopic;
   if (["experiences", "activities"].includes(category)) return "experiences";

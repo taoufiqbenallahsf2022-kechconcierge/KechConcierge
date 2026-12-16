@@ -51,6 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  EditorialPage: 'EditorialPage',
   WebsiteConfiguration: 'WebsiteConfiguration',
   EmailVerificationToken: 'EmailVerificationToken',
   Segment: 'Segment',
@@ -131,6 +132,19 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const EditorialPageScalarFieldEnum = {
+  slug: 'slug',
+  draft: 'draft',
+  published: 'published',
+  revision: 'revision',
+  publishedAt: 'publishedAt',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
+} as const
+
+export type EditorialPageScalarFieldEnum = (typeof EditorialPageScalarFieldEnum)[keyof typeof EditorialPageScalarFieldEnum]
 
 
 export const WebsiteConfigurationScalarFieldEnum = {
