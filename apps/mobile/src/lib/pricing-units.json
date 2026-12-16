@@ -1,0 +1,92 @@
+{
+  "PER_PERSON": [
+    "/ person",
+    "/ personne",
+    "/ Person",
+    "/ persona",
+    "/ pessoa",
+    "/ persona"
+  ],
+  "PER_ADULT": [
+    "/ adult",
+    "/ adulte",
+    "/ Erwachsener",
+    "/ adulto",
+    "/ adulto",
+    "/ adulto"
+  ],
+  "PER_CHILD": [
+    "/ child",
+    "/ enfant",
+    "/ Kind",
+    "/ bambino",
+    "/ criança",
+    "/ niño"
+  ],
+  "PER_VEHICLE": [
+    "/ vehicle",
+    "/ véhicule",
+    "/ Fahrzeug",
+    "/ veicolo",
+    "/ veículo",
+    "/ vehículo"
+  ],
+  "PER_TRIP": [
+    "/ trip",
+    "/ trajet",
+    "/ Fahrt",
+    "/ viaggio",
+    "/ viagem",
+    "/ trayecto"
+  ],
+  "PER_HOUR": ["/ hour", "/ heure", "/ Stunde", "/ ora", "/ hora", "/ hora"],
+  "HALF_DAY": [
+    "/ half day",
+    "/ demi-journée",
+    "/ halber Tag",
+    "/ mezza giornata",
+    "/ meio dia",
+    "/ medio día"
+  ],
+  "FULL_DAY": ["/ day", "/ journée", "/ Tag", "/ giornata", "/ dia", "/ día"],
+  "PER_CABANA": [
+    "/ cabana",
+    "/ cabana",
+    "/ Cabana",
+    "/ cabana",
+    "/ cabana",
+    "/ cabaña"
+  ],
+  "PER_TABLE": [
+    "/ table",
+    "/ table",
+    "/ Tisch",
+    "/ tavolo",
+    "/ mesa",
+    "/ mesa"
+  ],
+  "PER_GROUP": [
+    "/ group",
+    "/ groupe",
+    "/ Gruppe",
+    "/ gruppo",
+    "/ grupo",
+    "/ grupo"
+  ],
+  "PER_SUNBED": [
+    "/ sunbed",
+    "/ transat",
+    "/ Liege",
+    "/ lettino",
+    "/ espreguiçadeira",
+    "/ tumbona"
+  ],
+  "FIXED": [
+    "fixed price",
+    "prix fixe",
+    "Festpreis",
+    "prezzo fisso",
+    "preço fixo",
+    "precio fijo"
+  ]
+}

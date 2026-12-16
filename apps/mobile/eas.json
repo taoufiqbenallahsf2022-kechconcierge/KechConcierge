@@ -1,0 +1,20 @@
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "production-apk": {
+      "distribution": "internal",
+      "environment": "production",
+      "autoIncrement": true,
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api.moorishconcierge.com",
+        "EXPO_PUBLIC_WEBSITE_URL": "https://moorishconcierge.com",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "88125397941-c1nva5vvbfcvbb92q7rcap49mo2jbbev.apps.googleusercontent.com"
+      }
+    }
+  }
+}

@@ -14,14 +14,16 @@
     "dev:website": "concurrently \"npm run dev:web\" \"npm run dev:web-api\"",
     "dev:backoffice": "concurrently \"npm run dev:admin\" \"npm run dev:admin-api\"",
 
-    "dev": "concurrently --kill-others-on-fail --names \"WEB,WEB-API,ADMIN,ADMIN-API\" \"npm run dev:web\" \"npm run dev:web-api\" \"npm run dev:admin\" \"npm run dev:admin-api\"",
+    "dev": "concurrently --kill-others-on-fail --names \"WEB,WEB-API,ADMIN,ADMIN-API,MOBILE\" \"npm run dev:web\" \"npm run dev:web-api\" \"npm run dev:admin\" \"npm run dev:admin-api\" \"npm run dev:mobile\"",
 
     "db:generate": "npm --prefix packages/database run generate",
     "db:migrate": "npm --prefix packages/database run migrate",
     "db:migrate:deploy": "npm --prefix packages/database run migrate:deploy",
     "db:backfill:legacy-villas": "npm --prefix packages/database run backfill:legacy-villas",
     "db:seed": "npm --prefix packages/database run seed",
-    "db:test": "npm --prefix packages/database run test:db"
+    "db:test": "npm --prefix packages/database run test:db",
+    "dev:mobile": "npm --prefix apps/mobile start",
+    "check:mobile": "npm --prefix apps/mobile run typecheck"
   },
   "keywords": [],
   "author": "",
