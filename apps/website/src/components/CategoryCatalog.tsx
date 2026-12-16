@@ -7,8 +7,9 @@ import {
   useRouter,
   useSearchParams,
 } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
+import { catalogPath, pageNumber as parsePage } from "@/lib/seo-paths";
 import CategoryItemCard from "@/components/CategoryItemCard";
 
 import {
@@ -152,20 +153,7 @@ export default function CategoryCatalog({
     category
   );
 
-  const currentPage = useMemo(() => {
-    const value = Number(
-      searchParams.get("page") || "1"
-    );
-
-    if (
-      !Number.isInteger(value) ||
-      value < 1
-    ) {
-      return 1;
-    }
-
-    return value;
-  }, [searchParams]);
+  const currentPage = parsePage(searchParams.get("page"));
 
   const [catalogState, setCatalogState] = useState(() => ({
     items: initialData?.items ?? [], page: initialData?.page ?? 1,
@@ -189,7 +177,7 @@ export default function CategoryCatalog({
 
   useEffect(() => {
     if (initialData && currentPage === initialPage) {
-      if (initialData.totalPages > 0 && currentPage > initialData.totalPages) router.replace(`${localizedCategoryPath}?page=${initialData.totalPages}`);
+      if (initialData.totalPages > 0 && currentPage > initialData.totalPages) router.replace(catalogPath(localizedCategoryPath, initialData.totalPages));
       return;
     }
     const controller = new AbortController();
@@ -250,7 +238,7 @@ export default function CategoryCatalog({
           currentPage > data.totalPages
         ) {
           router.replace(
-            `${localizedCategoryPath}?page=${data.totalPages}`
+            catalogPath(localizedCategoryPath, data.totalPages)
           );
         }
       } catch (error) {
@@ -375,7 +363,7 @@ export default function CategoryCatalog({
               return (
                 <Link
                   key={pageNumber}
-                  href={`${localizedCategoryPath}?page=${pageNumber}`}
+                  href={catalogPath(localizedCategoryPath, pageNumber)}
                   aria-current={
                     isCurrentPage
                       ? "page"

@@ -1,156 +1,69 @@
-import { isPublicProductType } from "@/lib/public-catalog";
-import { getCatalogProducts } from "@/lib/public-content.server";
-import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-
+import { notFound } from "next/navigation";
 import CategoryCatalog from "@/components/CategoryCatalog";
-import {
-  ProductType,
-} from "@/store/catalog.store";
-import { getCanonicalCategory, getCategoryContent, getCategoryType, isSupportedLocale } from "@/lib/catalog-api";
-import { getLocaleFromPath, locales } from "@/lib/i18n";
+import { getCategoryContent, getCategoryType } from "@/lib/catalog-api";
+import { getLocaleFromPath } from "@/lib/i18n";
 import { getPageTitle } from "@/lib/page-title";
-
-type CategorySlug =
-  | "villas"
-  | "transportation"
-  | "beachclubs"
-  | "nightclubs"
-  | "packs"
-  | "experiences"
-  | "restaurants"
-  | "spa";
+import { publicCategories } from "@/lib/public-catalog";
+import { getCatalogProducts } from "@/lib/public-content.server";
+import { addProductSlugs } from "@/lib/product-index.server";
+import { catalogPath, languageAlternates, localizedUrl, pageNumber } from "@/lib/seo-paths";
 
 type Props = {
   searchParams: Promise<{ page?: string | string[] }>;
-  params: Promise<{
-    category: string;
-  }>;
+  params: Promise<{ category: string }>;
 };
 
-function localizedUrl(siteUrl: string, locale: string, category: string) {
-  return new URL(`${locale === "en" ? "" : `/${locale}`}/${category}`, siteUrl).toString();
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function categoryRoute({ params, searchParams }: Props) {
   const { category } = await params;
   const type = getCategoryType(category);
-  if (!type || !isPublicProductType(type)) return { robots: { index: false, follow: false } };
+  const configuration = publicCategories.find(item => item.type === type);
+  if (!type || !configuration) notFound();
   const requestHeaders = await headers();
-  const locale = getLocaleFromPath(requestHeaders.get("x-moorish-public-pathname") || `/${category}`);
-  if (!isSupportedLocale(locale)) return {};
-  const canonicalCategory = getCanonicalCategory(type);
-  const content = getCategoryContent(locale, type);
+  const locale = getLocaleFromPath(requestHeaders.get("x-moorish-public-pathname") || "/");
+  const page = pageNumber((await searchParams).page);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com";
-  const canonical = localizedUrl(siteUrl, locale, canonicalCategory);
-  const title = getPageTitle(`${locale === "en" ? "" : `/${locale}`}/${canonicalCategory}`).title;
-  const socialImage = "https://imagedelivery.net/qcrNy2QA3vt3EbTLsOQBpA/06b8c914-294e-4155-bb81-627ccaf3fa00/public";
-  const languages = Object.fromEntries(locales.map((language) => [language, localizedUrl(siteUrl, language, canonicalCategory)]));
+  const path = catalogPath(`/${configuration.category}`, page);
   return {
-    title,
-    description: content.description,
-    alternates: { canonical, languages },
-    openGraph: { type: "website", siteName: "Moorish Concierge", title, description: content.description, url: canonical, images: [{ url: socialImage, alt: content.label }] },
+    category: configuration.category, type, locale, page, siteUrl, path,
+    content: getCategoryContent(locale, type), url: localizedUrl(siteUrl, locale, path),
+  };
+}
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { category, locale, content, siteUrl, path, url } = await categoryRoute(props);
+  const title = getPageTitle(`${locale === "en" ? "" : `/${locale}`}/${category}`).title;
+  const socialImage = "https://imagedelivery.net/qcrNy2QA3vt3EbTLsOQBpA/06b8c914-294e-4155-bb81-627ccaf3fa00/public";
+  return {
+    title, description: content.description,
+    alternates: { canonical: url, languages: languageAlternates(siteUrl, path) },
+    openGraph: { type: "website", siteName: "Moorish Concierge", title, description: content.description, url, images: [{ url: socialImage, alt: content.label }] },
     twitter: { card: "summary_large_image", title, description: content.description, images: [socialImage] },
     robots: { index: true, follow: true },
   };
 }
 
-function getCategoryConfiguration(
-  category: string
-): {
-  category: CategorySlug;
-  productType: ProductType;
-} | null {
-  switch (category.toLowerCase()) {
-    case "villa":
-    case "villas":
-      return {
-        category: "villas",
-        productType: "VILLA",
-      };
-
-    case "transportation":
-    case "transportations":
-      return {
-        category: "transportation",
-        productType: "TRANSPORTATION",
-      };
-
-    case "swimmingpool":
-    case "swimmingpools":
-    case "beachclub":
-    case "beachclubs":
-      return {
-        category: "beachclubs",
-        productType: "SWIMMINGPOOL",
-      };
-
-    case "nightclub":
-    case "nightclubs":
-      return { category: "nightclubs", productType: "NIGHTCLUB" };
-
-    case "pack":
-    case "packs":
-      return { category: "packs", productType: "PACK" };
-
-    case "activity":
-    case "activities":
-    case "experience":
-    case "experiences":
-      return {
-        category: "experiences",
-        productType: "ACTIVITY",
-      };
-
-    case "restaurant":
-    case "restaurants":
-      return {
-        category: "restaurants",
-        productType: "RESTAURANT",
-      };
-
-    case "spa":
-      return {
-        category: "spa",
-        productType: "SPA",
-      };
-
-    default:
-      return null;
-  }
-}
-
-export default async function CategoryPage({
-  params, searchParams,
-}: Props) {
-  const { category } = await params;
-
-  const configuration =
-    getCategoryConfiguration(category);
-
-  if (!configuration || !isPublicProductType(configuration.productType)) {
-    notFound();
-  }
-
-  const requestHeaders = await headers();
-  const locale = getLocaleFromPath(requestHeaders.get("x-moorish-public-pathname") || `/${category}`);
-  const requestedPage = Number((await searchParams).page || "1");
-  const page = Number.isInteger(requestedPage) && requestedPage >= 1 ? requestedPage : 1;
-  const type = getCategoryType(category)!;
-  const catalog = await getCatalogProducts(configuration.productType, locale, page);
-  const initialData = catalog.status === "ok" ? catalog.data : undefined;
-  const canonicalCategory = getCanonicalCategory(type);
-  const content = getCategoryContent(locale, type);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://moorishconcierge.com";
-  const url = localizedUrl(siteUrl, locale, canonicalCategory);
+export default async function CategoryPage(props: Props) {
+  const { category, type, locale, page, siteUrl, url, content } = await categoryRoute(props);
+  const catalog = await getCatalogProducts(type, locale, page);
+  if (catalog.status === "ok" && page > Math.max(1, catalog.data.totalPages)) notFound();
+  const initialData = catalog.status === "ok"
+    ? { ...catalog.data, items: await addProductSlugs(catalog.data.items) } : undefined;
   const schemas = [{
     "@context": "https://schema.org", "@type": "CollectionPage", name: content.label,
-    description: content.description, url, isPartOf: { "@type": "WebSite", name: "Moorish Concierge", url: siteUrl },
+    description: content.description, url, inLanguage: locale,
+    isPartOf: { "@type": "WebSite", name: "Moorish Concierge", url: siteUrl },
+    mainEntity: initialData && {
+      "@type": "ItemList",
+      itemListElement: initialData.items.map((item, i) => ({
+        "@type": "ListItem", position: i + 1, name: item.title,
+        url: localizedUrl(siteUrl, locale, `/${category}/${encodeURIComponent(item.slug ?? item.uniqueCode)}`),
+      })),
+    },
   }, {
     "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Moorish Concierge", item: siteUrl },
+      { "@type": "ListItem", position: 1, name: "Moorish Concierge", item: localizedUrl(siteUrl, locale, "/") },
       { "@type": "ListItem", position: 2, name: content.label, item: url },
     ],
   }];
@@ -158,7 +71,7 @@ export default async function CategoryPage({
   return (
     <>
       {schemas.map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />)}
-      <CategoryCatalog key={`${locale}:${configuration.productType}:${page}`} category={configuration.category} productType={configuration.productType} initialLocale={locale} initialPage={page} initialData={initialData} />
+      <CategoryCatalog key={`${locale}:${type}:${page}`} category={category} productType={type} initialLocale={locale} initialPage={page} initialData={initialData} />
     </>
   );
 }

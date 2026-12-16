@@ -3,7 +3,6 @@ import type { Locale } from "@/lib/i18n";
 
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Images } from "lucide-react";
-import { usePathname } from "next/navigation";
 import {
   TouchEvent,
   useCallback,
@@ -292,10 +291,9 @@ function ProductDetailsSkeleton() {
   );
 }
 
-export default function ProductDetailsPage({ categoryParameter, uniqueCode, initialLocale, initialProduct }: {
-  categoryParameter: string; uniqueCode: string; initialLocale: Locale; initialProduct?: ProductDetails;
+export default function ProductDetailsPage({ categoryParameter, uniqueCode, initialLocale, initialProduct, productUrl }: {
+  productUrl: string; categoryParameter: string; uniqueCode: string; initialLocale: Locale; initialProduct?: ProductDetails;
 }) {
-  const pathname = usePathname();
   const locale = initialLocale;
   const t = getDictionary(locale);
 
@@ -363,7 +361,7 @@ export default function ProductDetailsPage({ categoryParameter, uniqueCode, init
 
       try {
         const url = new URL(
-          `/api/products/details/${uniqueCode}`,
+          `/api/products/details/${encodeURIComponent(uniqueCode)}`,
           API_URL
         );
 
@@ -620,12 +618,6 @@ export default function ProductDetailsPage({ categoryParameter, uniqueCode, init
     images[selectedImage] ||
     { url: product.thumbnail, alt: product.thumbnailAlt || product.title };
 
-  const FRONTEND_URL =
-  process.env.NEXT_PUBLIC_API_URL;
-
-  const productUrl =
-  `${FRONTEND_URL}${pathname}`;
-  
   const whatsappMessage = encodeURIComponent(
     `Hello,
 

@@ -1,11 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createServer } from "node:http";
+import { createServer, get } from "node:http";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 
 const website = fileURLToPath(new URL("../", import.meta.url));
+const legacy = [
+  ["VILLA", "premium-villa-marrakech-Villa Bohème", "premium-villa-marrakech-villa-boheme"],
+  ["SWIMMINGPOOL", "marrakech-beachclub-snob beach", "marrakech-beachclub-snob-beach"],
+  ["NIGHTCLUB", "marrakech-nightclub-555famous club", "marrakech-nightclub-555famous-club"],
+  ["ACTIVITY", "marrakech-Essaouira day tour", "marrakech-essaouira-day-tour"],
+  ["RESTAURANT", "restaurant-marrakech-lotus club", "restaurant-marrakech-lotus-club"],
+  ["RESTAURANT", "restaurant-marrakech-la trattoria", "restaurant-marrakech-la-trattoria"],
+  ["RESTAURANT", "restaurant-marrakech-la la la", "restaurant-marrakech-la-la-la"],
+];
 const hiddenTypes = new Set(["PACK", "SPA"]);
 const categories = { VILLA: "villas", TRANSPORTATION: "transportation", SWIMMINGPOOL: "beachclubs", NIGHTCLUB: "nightclubs", PACK: "packs", ACTIVITY: "experiences", RESTAURANT: "restaurants", SPA: "spa" };
 const homeKeys = { VILLA: "villa", TRANSPORTATION: "transportation", SWIMMINGPOOL: "swimmingpool", NIGHTCLUB: "nightclub", PACK: "pack", ACTIVITY: "activity", RESTAURANT: "restaurant", SPA: "spa" };
@@ -23,9 +32,16 @@ test("Production HTML contains public content and crawlable links across languag
     const language = (url.searchParams.get("lang") || "en").toUpperCase();
     const send = (data, status = 200) => { res.writeHead(status, { "Content-Type": "application/json" }); res.end(JSON.stringify(data)); };
     if (url.pathname === "/api/website-configuration/hero") return send({ heroSlides: [{ id: "fixture-hero", mediaType: "IMAGE", mediaUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c", title: `SSR ${language} homepage heading`, description: `Homepage description ${language}`, eyebrow: "Marrakech", buttonLabel: "Explore villas", buttonUrl: "/villas", altText: "Villa", isActive: true }], settings: { durationMs: 7000, transitionMs: 1000 } });
+    if (url.pathname === "/api/products/seo-index") return send([
+      ...legacy.map(([type, uniqueCode]) => ({ type, uniqueCode, updatedAt: "2026-01-01" })),
+      { type: "SWIMMINGPOOL", uniqueCode: "marrakech-beachclub-famous-beach", updatedAt: "2026-01-01" },
+      { type: "PACK", uniqueCode: "hidden", updatedAt: "2026-01-01" },
+    ]);
     if (url.pathname === "/api/products/home") return send(Object.fromEntries(Object.keys(categories).map(type => [homeKeys[type], [product(type, language)]])));
     if (url.pathname.startsWith("/api/products/details/")) {
-      if (url.pathname.endsWith("/missing")) return send({ message: "Not found" }, 404);
+      const code = decodeURIComponent(url.pathname.split("/").pop());
+      if (!code.startsWith("fixture-") && code !== "temporary-failure" && code !== "marrakech-beachclub-famous-beach"
+        && !legacy.some(([type, original]) => type === url.searchParams.get("type") && code === original)) return send({}, 404);
       if (url.pathname.endsWith("/temporary-failure")) return send({ message: "Temporary failure" }, 503);
       return send(product(url.searchParams.get("type"), language));
     }
@@ -37,7 +53,7 @@ test("Production HTML contains public content and crawlable links across languag
   const reservation = createServer(); reservation.listen(0, "127.0.0.1"); await once(reservation, "listening");
   const port = reservation.address().port; await new Promise(resolve => reservation.close(resolve));
   const base = `http://localhost:${port}`;
-  const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(port), "-H", "localhost"], { cwd: website, env: { ...process.env, API_URL: `http://127.0.0.1:${api.address().port}`, NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+  const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(port), "-H", "localhost"], { cwd: website, env: { ...process.env, NEXT_PUBLIC_SITE_URL: "https://moorishconcierge.com", API_URL: `http://127.0.0.1:${api.address().port}`, NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
   let logs = ""; child.stdout.on("data", data => { logs = (logs + data).slice(-12000); }); child.stderr.on("data", data => { logs = (logs + data).slice(-12000); });
   try {
     for (let attempt = 0; !logs.includes("Ready") && attempt < 100; attempt++) { assert.equal(child.exitCode, null, logs); await wait(200); }
@@ -76,7 +92,51 @@ test("Production HTML contains public content and crawlable links across languag
         assert.equal(counts.get(path) - before, 1, "Metadata and body share one product API response per request");
       }
     }
-    const sitemap = await fetch(`${base}/sitemap.xml`).then(r => r.text());
+    // Exercise domain rules on this local server without contacting either deployment.
+    const robotsFor = host => new Promise((resolve, reject) => {
+      get(base + "/fr/services", { headers: { Host: host } }, res => {
+        res.resume();
+        resolve(res.headers["x-robots-tag"]);
+      }).on("error", reject);
+    });
+    assert.equal(await robotsFor("sandbox.moorishconcierge.com"), "noindex, nofollow");
+    assert.equal(await robotsFor("moorishconcierge.com"), undefined);
+    const sitemapResponse = await fetch(`${base}/sitemap.xml`);
+    assert.equal(sitemapResponse.status, 200);
+    const sitemap = await sitemapResponse.text();
+    assert.doesNotMatch(sitemap, /%20|\/(fr|es|de|pt|it)\/</);
+    const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
+    assert.equal(new Set(urls).size, urls.length);
+    for (const language of ["en", "fr", "es", "it", "de", "pt"]) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      const listing = await fetch(`${base}${prefix}/villas?page=2&utm_source=social`).then(r => r.text());
+      const canonical = `https://moorishconcierge.com${prefix}/villas?page=2`;
+      assert.ok(listing.includes(`rel="canonical" href="${canonical}"`));
+      assert.match(listing, /<link [^>]*hreflang="fr"[^>]*href="https:\/\/moorishconcierge\.com\/fr\/villas\?page=2"/i);
+      assert.ok(listing.includes(`href="${prefix}/villas"`));
+      assert.ok(!listing.includes(`href="${prefix}/villas?page=1"`));
+      for (const [type, original, clean] of legacy) {
+        const category = categories[type];
+        const path = `${prefix}/${category}/${clean}`;
+        assert.ok(urls.includes(`https://moorishconcierge.com${path}`), path);
+        const from = `${base}${prefix}/${category}/${encodeURIComponent(original)}?ref=ig`;
+        const redirect = await fetch(from, { redirect: "manual" });
+        assert.equal(redirect.status, 308, from);
+        assert.equal(new URL(redirect.headers.get("location"), base).href, `${base}${path}?ref=ig`);
+        const page = await fetch(`${base}${path}`, { redirect: "manual" });
+        assert.equal(page.status, 200, path);
+        const html = await page.text();
+        assert.ok(visible(html).includes(`SSR ${language.toUpperCase()} ${type} page 1`), path);
+        assert.ok(html.includes(`rel="canonical" href="https://moorishconcierge.com${path}"`), path);
+        assert.ok(!html.includes("noindex"), path);
+        assert.ok(html.includes(encodeURIComponent("https://moorishconcierge.com" + path)), "WhatsApp shares the public localized URL");
+        assert.ok(counts.has(`/api/products/details/${encodeURIComponent(original)}?lang=${language.toUpperCase()}&type=${type}`), path);
+      }
+    }
+    assert.equal((await fetch(`${base}/fr/villas?page=99`)).status, 404);
+    const historic = await fetch(`${base}/fr/beachclubs/marrakech-beachclub-famous%20beach`, { redirect: "manual" });
+    assert.equal(historic.status, 308);
+    assert.equal(historic.headers.get("location"), "/fr/beachclubs/marrakech-beachclub-famous-beach");
     assert.ok(!/\/(packs|spa)(?:[\/<])/.test(sitemap), "Hidden categories and products are not in the sitemap");
     for (const alias of ["pack", "packs", "spa"]) {
       assert.equal((await fetch(`${base}/fr/${alias}`)).status, 404, "Hidden aliases cannot reopen a category");

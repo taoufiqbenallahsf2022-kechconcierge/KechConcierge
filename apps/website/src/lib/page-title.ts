@@ -26,7 +26,7 @@ const TITLES: Record<Locale, TitleCopy> = {
   en: {
     home: "Luxury Concierge Services in Marrakech",
     about: "About Our Marrakech Concierge",
-    services: "Private Concierge Services",
+    services: "Private Concierge Services in Marrakech",
     contact: "Contact Your Concierge",
     account: "Your Account",
     verify: "Verify Your Account",
@@ -50,7 +50,7 @@ const TITLES: Record<Locale, TitleCopy> = {
   fr: {
     home: "Services de conciergerie de luxe à Marrakech",
     about: "À propos de notre conciergerie",
-    services: "Services de conciergerie privée",
+    services: "Services de conciergerie privée à Marrakech",
     contact: "Contactez votre concierge",
     account: "Votre compte",
     verify: "Vérifiez votre compte",
@@ -74,7 +74,7 @@ const TITLES: Record<Locale, TitleCopy> = {
   es: {
     home: "Servicios de conserjería de lujo en Marrakech",
     about: "Sobre nuestro servicio de conserjería",
-    services: "Servicios de conserjería privada",
+    services: "Servicios de conserjería privada en Marrakech",
     contact: "Contacta con tu conserje",
     account: "Tu cuenta",
     verify: "Verifica tu cuenta",
@@ -98,7 +98,7 @@ const TITLES: Record<Locale, TitleCopy> = {
   pt: {
     home: "Serviços de concierge de luxo em Marrakech",
     about: "Sobre o nosso serviço de concierge",
-    services: "Serviços de concierge privado",
+    services: "Serviços de concierge privado em Marraquexe",
     contact: "Contacte o seu concierge",
     account: "A sua conta",
     verify: "Verifique a sua conta",
@@ -122,7 +122,7 @@ const TITLES: Record<Locale, TitleCopy> = {
   it: {
     home: "Servizi concierge di lusso a Marrakech",
     about: "Chi siamo",
-    services: "Servizi concierge privati",
+    services: "Servizi concierge privati a Marrakech",
     contact: "Contatta il tuo concierge",
     account: "Il tuo account",
     verify: "Verifica il tuo account",
@@ -146,7 +146,7 @@ const TITLES: Record<Locale, TitleCopy> = {
   de: {
     home: "Luxus-Concierge-Service in Marrakesch",
     about: "Über unseren Concierge-Service",
-    services: "Private Concierge-Leistungen",
+    services: "Private Concierge-Leistungen in Marrakesch",
     contact: "Kontaktieren Sie Ihren Concierge",
     account: "Ihr Konto",
     verify: "Konto bestätigen",
@@ -256,7 +256,7 @@ export function getPageMetadata(pathname: string) {
     description = getCategoryContent(locale, categoryType).description;
   }
 
-  const isPrivate = ["/account", "/chat", "/trip", "/forgot-password", "/reset-password"].some(
+  const isPrivate = ["/account", "/chat", "/trip", "/pay", "/forgot-password", "/reset-password"].some(
     (privatePath) => path === privatePath || path.startsWith(`${privatePath}/`),
   );
 
