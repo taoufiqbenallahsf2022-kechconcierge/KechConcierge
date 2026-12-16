@@ -14,7 +14,7 @@ export const categoryLabels: Partial<Record<Category, string>> = {
 export const categoryDescriptions: Partial<Record<Category, string>> = {
   villas: "Private villas in Marrakech with pools, gardens, staff options, and premium comfort.",
   experiences: "Quad rides, camel rides, desert trips, city tours, hot-air balloons, and local experiences.",
-  beachclubs: "Pool days, private cabanas and relaxed resort experiences.",
+  beachclubs: "Beach clubs, private cabanas and day passes in Marrakech.",
   transportation: "Private cars, luxury vehicles, vans, and group transfers with reliable drivers.",
   spa: "Hammam, massage, beauty, and wellness experiences.",
   restaurants: "Selected restaurants and rooftops for memorable Marrakech evenings.",
@@ -141,8 +141,8 @@ export const catalogItems: CatalogItem[] = [
     location: "Gueliz, Marrakech",
     price: "From €75 / night",
     images: gallery(img.swimmingpoolA, img.swimmingpoolB, img.swimmingpoolC, img.swimmingpoolD),
-    shortDescription: "Central swimmingpool with air conditioning and modern comfort.",
-    description: "A practical city swimmingpool close to restaurants, cafés, shops, and transport.",
+    shortDescription: "Central apartment with air conditioning and modern comfort.",
+    description: "A practical city apartment close to restaurants, cafés, shops, and transport.",
     highlights: ["Air conditioning", "2 bedrooms", "Wi-Fi", "Central location", "Equipped kitchen"],
     details: { Bedrooms: "2", Capacity: "Up to 4 guests", Climate: "Air conditioning", Kitchen: "Equipped", Area: "Gueliz" }
   },
@@ -167,8 +167,8 @@ export const catalogItems: CatalogItem[] = [
     location: "Majorelle, Marrakech",
     price: "From €65 / night",
     images: gallery(img.swimmingpoolC, img.swimmingpoolD, img.swimmingpoolA, img.swimmingpoolB),
-    shortDescription: "One-bedroom swimmingpool near Majorelle Garden.",
-    description: "A bright swimmingpool for couples or solo travelers who want a comfortable stay near popular Marrakech spots.",
+    shortDescription: "One-bedroom apartment near Majorelle Garden.",
+    description: "A bright apartment for couples or solo travelers who want a comfortable stay near popular Marrakech spots.",
     highlights: ["1 bedroom", "Air conditioning", "Near Majorelle", "Balcony", "Wi-Fi"],
     details: { Bedrooms: "1", Capacity: "Up to 2 guests", Climate: "Air conditioning", Balcony: "Yes", Area: "Majorelle" }
   },
@@ -180,8 +180,8 @@ export const catalogItems: CatalogItem[] = [
     location: "Agdal, Marrakech",
     price: "From €90 / night",
     images: gallery(img.swimmingpoolD, img.swimmingpoolE, img.swimmingpoolB, img.swimmingpoolC),
-    shortDescription: "Spacious swimmingpool for families with two bedrooms.",
-    description: "A practical swimmingpool for families needing space, kitchen, air conditioning, and easy access to the city.",
+    shortDescription: "Spacious apartment for families with two bedrooms.",
+    description: "A practical apartment for families needing space, kitchen, air conditioning, and easy access to the city.",
     highlights: ["2 bedrooms", "Family friendly", "Air conditioning", "Kitchen", "Parking"],
     details: { Bedrooms: "2", Capacity: "Up to 5 guests", Parking: "Available", Kitchen: "Equipped", Area: "Agdal" }
   },
@@ -194,7 +194,7 @@ export const catalogItems: CatalogItem[] = [
     price: "From €110 / night",
     images: gallery(img.swimmingpoolE, img.swimmingpoolA, img.swimmingpoolD, img.swimmingpoolC),
     shortDescription: "Premium flat with stylish design and central location.",
-    description: "A higher-comfort swimmingpool for guests who want style, comfort, and premium surroundings.",
+    description: "A higher-comfort apartment for guests who want style, comfort, and premium surroundings.",
     highlights: ["Premium area", "2 bedrooms", "Stylish design", "Wi-Fi", "Air conditioning"],
     details: { Bedrooms: "2", Capacity: "Up to 4 guests", Climate: "Air conditioning", Style: "Premium", Area: "Hivernage" }
   },

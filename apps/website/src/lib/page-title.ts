@@ -39,7 +39,6 @@ const TITLES: Record<Locale, TitleCopy> = {
     categories: {
       villas: "Luxury Villa Rentals in Marrakech",
       transportation: "Private Transfers & Chauffeur Services in Marrakech",
-      swimmingpools: "Private Swimming Pools",
       beachclubs: "Beach Clubs in Marrakech",
       nightclubs: "Night Clubs in Marrakech",
       packs: "Curated Marrakech Packages",
@@ -64,7 +63,6 @@ const TITLES: Record<Locale, TitleCopy> = {
     categories: {
       villas: "Location de villas de luxe à Marrakech",
       transportation: "Transferts privés et chauffeur à Marrakech",
-      swimmingpools: "Piscines privées",
       beachclubs: "Beach clubs à Marrakech",
       nightclubs: "Clubs et vie nocturne à Marrakech",
       packs: "Formules Marrakech sur mesure",
@@ -89,7 +87,6 @@ const TITLES: Record<Locale, TitleCopy> = {
     categories: {
       villas: "Alquiler de villas de lujo en Marrakech",
       transportation: "Traslados privados y chófer en Marrakech",
-      swimmingpools: "Piscinas privadas",
       beachclubs: "Beach clubs en Marrakech",
       nightclubs: "Discotecas en Marrakech",
       packs: "Paquetes exclusivos en Marrakech",
@@ -114,7 +111,6 @@ const TITLES: Record<Locale, TitleCopy> = {
     categories: {
       villas: "Aluguer de villas de luxo em Marraquexe",
       transportation: "Transfers privados e motorista em Marraquexe",
-      swimmingpools: "Piscinas privadas",
       beachclubs: "Beach clubs em Marrakech",
       nightclubs: "Discotecas em Marrakech",
       packs: "Pacotes exclusivos em Marrakech",
@@ -139,7 +135,6 @@ const TITLES: Record<Locale, TitleCopy> = {
     categories: {
       villas: "Ville di lusso in affitto a Marrakech",
       transportation: "Transfer privati e autista a Marrakech",
-      swimmingpools: "Piscine private",
       beachclubs: "Beach club a Marrakech",
       nightclubs: "Night club a Marrakech",
       packs: "Pacchetti esclusivi a Marrakech",
@@ -164,7 +159,6 @@ const TITLES: Record<Locale, TitleCopy> = {
     categories: {
       villas: "Luxusvillen mieten in Marrakesch",
       transportation: "Private Transfers & Chauffeurservice in Marrakesch",
-      swimmingpools: "Private Swimmingpools",
       beachclubs: "Beachclubs in Marrakesch",
       nightclubs: "Nachtclubs in Marrakesch",
       packs: "Exklusive Marrakesch-Pakete",
@@ -220,7 +214,8 @@ function resolveTitle(pathname: string, locale: Locale) {
   if (staticKey) return copy[staticKey] as string;
 
   const segments = path.split("/").filter(Boolean);
-  const category = segments[0]?.toLowerCase();
+  const slug = segments[0]?.toLowerCase();
+  const category = getCategoryType(slug || "") === "SWIMMINGPOOL" ? "beachclubs" : slug;
   const categoryTitle = category
     ? copy.categories[category]
     : undefined;
