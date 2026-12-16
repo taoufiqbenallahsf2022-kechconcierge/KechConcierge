@@ -108,11 +108,11 @@ const categoryContent: Record<
       emptyMessage: "No transportation options were found.",
     },
     SWIMMINGPOOL: {
-      label: "Swimming Pools",
+      label: "Beach Clubs",
       description:
-        "Pool day passes and relaxing swimming experiences around Marrakech.",
+        "Explore beach clubs in Marrakech with day passes, private cabanas and family-friendly options.",
       catalogLabel: "Catalog",
-      emptyMessage: "No swimming pool options were found.",
+      emptyMessage: "No beach clubs were found.",
     },
     ACTIVITY: {
       label: "Experiences",
@@ -153,11 +153,11 @@ const categoryContent: Record<
       emptyMessage: "Aucune option de transport n’a été trouvée.",
     },
     SWIMMINGPOOL: {
-      label: "Piscines",
+      label: "Beach Clubs",
       description:
-        "Pass journée et expériences piscine pour se détendre autour de Marrakech.",
+        "Découvrez les beach clubs de Marrakech avec pass journée, cabanas privées et formules pour les familles.",
       catalogLabel: "Catalogue",
-      emptyMessage: "Aucune piscine n’a été trouvée.",
+      emptyMessage: "Aucun beach club trouvé.",
     },
     ACTIVITY: {
       label: "Expériences",
@@ -198,11 +198,11 @@ const categoryContent: Record<
       emptyMessage: "No se encontraron opciones de transporte.",
     },
     SWIMMINGPOOL: {
-      label: "Piscinas",
+      label: "Clubes de playa",
       description:
-        "Pases de día y experiencias de piscina para relajarse en Marrakech.",
+        "Descubre los clubes de playa de Marrakech con pases de día, cabañas privadas y opciones para familias.",
       catalogLabel: "Catálogo",
-      emptyMessage: "No se encontraron piscinas.",
+      emptyMessage: "No se encontraron clubes de playa.",
     },
     ACTIVITY: {
       label: "Experiencias",
@@ -243,11 +243,11 @@ const categoryContent: Record<
       emptyMessage: "Nenhuma opção de transporte foi encontrada.",
     },
     SWIMMINGPOOL: {
-      label: "Piscinas",
+      label: "Clubes de praia",
       description:
-        "Passes diários e experiências de piscina para relaxar em Marraquexe.",
+        "Descubra os clubes de praia de Marraquexe com passes diários, cabanas privadas e opções para famílias.",
       catalogLabel: "Catálogo",
-      emptyMessage: "Nenhuma piscina foi encontrada.",
+      emptyMessage: "Não foram encontrados clubes de praia.",
     },
     ACTIVITY: {
       label: "Experiências",
@@ -288,11 +288,11 @@ const categoryContent: Record<
       emptyMessage: "Nessuna opzione di trasporto trovata.",
     },
     SWIMMINGPOOL: {
-      label: "Piscine",
+      label: "Beach club",
       description:
-        "Pass giornalieri ed esperienze in piscina per rilassarsi a Marrakech.",
+        "Scopri i beach club di Marrakech con pass giornalieri, cabane private e proposte per famiglie.",
       catalogLabel: "Catalogo",
-      emptyMessage: "Nessuna piscina trovata.",
+      emptyMessage: "Nessun beach club trovato.",
     },
     ACTIVITY: {
       label: "Esperienze",
@@ -333,11 +333,11 @@ const categoryContent: Record<
       emptyMessage: "Keine Transportoptionen gefunden.",
     },
     SWIMMINGPOOL: {
-      label: "Pools",
+      label: "Beachclubs",
       description:
-        "Tagespässe und Pool-Erlebnisse zum Entspannen in Marrakesch.",
+        "Entdecken Sie Beachclubs in Marrakesch mit Tagespässen, privaten Cabanas und Angeboten für Familien.",
       catalogLabel: "Katalog",
-      emptyMessage: "Keine Pools gefunden.",
+      emptyMessage: "Keine Beachclubs gefunden.",
     },
     ACTIVITY: {
       label: "Erlebnisse",

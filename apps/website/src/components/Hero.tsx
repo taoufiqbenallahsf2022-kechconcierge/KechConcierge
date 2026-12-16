@@ -8,6 +8,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Sparkles } from "lucide-
 import { getDictionary, getLocaleFromPath } from "@/lib/i18n";
 
 import type { HeroSlide, HeroConfiguration } from "@/types/hero";
+import { revealHeroMedia } from "@/lib/hero-media";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
@@ -28,8 +29,9 @@ export default function Hero({ initialConfiguration, initialLocale }: { initialC
   const pathname = usePathname();
   const locale = initialLocale || getLocaleFromPath(pathname);
   const t = getDictionary(locale);
-  const [slides, setSlides] = useState<HeroSlide[]>(() => initialConfiguration ? (initialConfiguration.heroSlides.filter(slide => slide?.mediaUrl).slice(0, 5).length ? initialConfiguration.heroSlides.filter(slide => slide?.mediaUrl).slice(0, 5) : fallbackSlides(t)) : []);
+  const [slides, setSlides] = useState<HeroSlide[]>(() => initialConfiguration ? (initialConfiguration.heroSlides.filter(slide => slide?.mediaUrl).slice(0, 5).length ? initialConfiguration.heroSlides.filter(slide => slide?.mediaUrl).slice(0, 5) : fallbackSlides(t)) : fallbackSlides(t));
   const [mediaReady, setMediaReady] = useState(false);
+  const firstMedia = useRef<HTMLImageElement | HTMLVideoElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const slideMethod = useRef("initial");
   const [settings, setSettings] = useState({ durationMs: Number(initialConfiguration?.settings?.durationMs) || 7000, transitionMs: Number(initialConfiguration?.settings?.transitionMs) || 1000 });
@@ -37,7 +39,9 @@ export default function Hero({ initialConfiguration, initialLocale }: { initialC
   useEffect(() => {
     if (initialConfiguration) return;
     const controller = new AbortController();
-    setSlides([]);
+    let cancelled = false;
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    setSlides(fallbackSlides(t));
     setMediaReady(false);
     setActiveIndex(0);
     void fetch(`${API_URL}/api/website-configuration/hero?lang=${locale}`, { signal: controller.signal })
@@ -48,15 +52,17 @@ export default function Hero({ initialConfiguration, initialLocale }: { initialC
         setSettings({ durationMs: Number(result?.settings?.durationMs) || 7000, transitionMs: Number(result?.settings?.transitionMs) || 1000 });
       })
       .catch((error) => {
-        if (error?.name !== "AbortError") {
+        if (!cancelled) {
           console.warn("Using fallback hero configuration", error);
           setSlides(fallbackSlides(t));
         }
-      });
-    return () => controller.abort();
+      }).finally(() => window.clearTimeout(timeout));
+    return () => { cancelled = true; window.clearTimeout(timeout); controller.abort(); };
   }, [locale, initialConfiguration]);
 
   const activeSlide = slides[activeIndex] ?? slides[0];
+  const firstMediaUrl = slides[0]?.mediaUrl;
+  useEffect(() => revealHeroMedia(firstMedia.current, () => setMediaReady(true)), [firstMediaUrl]);
 
   useEffect(() => {
     if (!mediaReady || slides.length < 2) return;
@@ -68,8 +74,7 @@ export default function Hero({ initialConfiguration, initialLocale }: { initialC
   const previous = () => { slideMethod.current = "manual"; if (slides.length) setActiveIndex((current) => (current - 1 + slides.length) % slides.length); };
   const next = () => { slideMethod.current = "manual"; if (slides.length) setActiveIndex((current) => (current + 1) % slides.length); };
   const handleFirstMediaError = () => {
-    if (slides[0]?.id === "villa") setMediaReady(true);
-    else { setSlides(fallbackSlides(t)); setActiveIndex(0); setMediaReady(false); }
+    setMediaReady(true);
   };
 
   return <section data-track-state={String(activeIndex)} data-track-state-name="slide" data-track-method={slideMethod.current} data-track-component="hero" data-track-view="hero"
@@ -79,7 +84,7 @@ export default function Hero({ initialConfiguration, initialLocale }: { initialC
   >
     <div className={`absolute inset-0 transition-opacity duration-700 ${mediaReady ? "opacity-100" : "opacity-0"}`}>
       {slides.map((slide, index) => <div key={slide.id} data-track-view={`hero-slide.${slide.id}`} className={`absolute inset-0 ${index === activeIndex ? "opacity-100" : "opacity-0"}`} style={{ transitionProperty: "opacity", transitionDuration: `${Math.max(0, settings.transitionMs)}ms` }} aria-hidden={index !== activeIndex}>
-        {slide.mediaType === "VIDEO" ? <video src={slide.mediaUrl} className="h-full w-full object-cover" autoPlay muted loop playsInline preload={index === 0 ? "auto" : "metadata"} onLoadedData={index === 0 ? () => setMediaReady(true) : undefined} onError={index === 0 ? handleFirstMediaError : undefined} aria-label={slide.altText || slide.title} /> : <img src={slide.mediaUrl} alt={index === activeIndex ? slide.altText : ""} className={`h-full w-full object-cover transition-transform duration-[9000ms] ease-out ${index === activeIndex ? "scale-105" : "scale-100"}`} fetchPriority={index === 0 ? "high" : "auto"} onLoad={index === 0 ? () => setMediaReady(true) : undefined} onError={index === 0 ? handleFirstMediaError : undefined} />}
+        {slide.mediaType === "VIDEO" ? <video ref={index === 0 ? node => { firstMedia.current = node; } : undefined} src={slide.mediaUrl} className="h-full w-full object-cover" autoPlay muted loop playsInline preload={index === 0 ? "auto" : "metadata"} onLoadedData={index === 0 ? () => setMediaReady(true) : undefined} onError={index === 0 ? handleFirstMediaError : undefined} aria-label={slide.altText || slide.title} /> : <img ref={index === 0 ? node => { firstMedia.current = node; } : undefined} src={slide.mediaUrl} alt={index === activeIndex ? slide.altText : ""} className={`h-full w-full object-cover transition-transform duration-[9000ms] ease-out ${index === activeIndex ? "scale-105" : "scale-100"}`} fetchPriority={index === 0 ? "high" : "auto"} onLoad={index === 0 ? () => setMediaReady(true) : undefined} onError={index === 0 ? handleFirstMediaError : undefined} />}
       </div>)}
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,8,6,.84)_0%,rgba(12,8,6,.58)_43%,rgba(12,8,6,.14)_75%,rgba(12,8,6,.32)_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(12,8,6,.62)_0%,transparent_43%,rgba(12,8,6,.14)_100%)]" />
@@ -92,7 +97,7 @@ export default function Hero({ initialConfiguration, initialLocale }: { initialC
       </div>
     </div>
 
-    {activeSlide && <div className={`relative mx-auto flex min-h-[680px] max-w-[1380px] flex-col justify-center px-5 py-24 transition-opacity duration-500 sm:min-h-[740px] sm:px-8 lg:min-h-[calc(100svh-86px)] xl:px-8 ${mediaReady ? "opacity-100" : "opacity-0"}`}>
+    {activeSlide && <div className={`relative mx-auto flex min-h-[680px] max-w-[1380px] flex-col justify-center px-5 py-24 transition-opacity duration-500 sm:min-h-[740px] sm:px-8 lg:min-h-[calc(100svh-86px)] xl:px-8`}>
       <div className="max-w-3xl">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-orange-100 backdrop-blur-md sm:text-sm"><Sparkles size={15} /> {activeSlide.eyebrow || t.hero.eyebrow}</div>
         <div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.24em] text-orange-300"><MapPin size={16} /> Marrakech <span className="h-px w-10 bg-orange-300/70" /> <span>{String(activeIndex + 1).padStart(2, "0")}</span></div>

@@ -104,15 +104,7 @@ export default function AboutPage() {
         t.aboutPage.services.nightlife
           .description,
     },
-    {
-      icon: Sparkles,
-      title:
-        t.aboutPage.services.wellness.title,
-      description:
-        t.aboutPage.services.wellness
-          .description,
-    },
-    {
+{
       icon: MessageCircle,
       title:
         t.aboutPage.services.concierge.title,

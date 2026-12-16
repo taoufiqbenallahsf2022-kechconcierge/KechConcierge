@@ -22,8 +22,7 @@ type ServiceTranslationKey =
   | "transportation"
   | "swimmingpool"
   | "activity"
-  | "restaurant"
-  | "spa";
+  | "restaurant";
 
 const categories =
   Object.keys(
@@ -39,7 +38,6 @@ const CATEGORY_TRANSLATION_KEYS: Partial<Record<
   beachclubs: "swimmingpool",
   experiences: "activity",
   restaurants: "restaurant",
-  spa: "spa",
 };
 
 function buildCategoryPath(

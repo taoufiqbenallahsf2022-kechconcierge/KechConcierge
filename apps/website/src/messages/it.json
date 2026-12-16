@@ -98,7 +98,7 @@
   "hero": {
     "eyebrow": "Servizi di concierge a Marrakech",
     "title": "Il tuo soggiorno a Marrakech, esperienze, trasporti e comfort in un unico posto.",
-    "description": "Moorish Concierge aiuta gli ospiti a trovare ville, appartamenti, escursioni, trasporti, esperienze SPA, ristoranti e supporto locale nella Città Rossa.",
+    "description": "Moorish Concierge aiuta gli ospiti a trovare ville, appartamenti, escursioni, trasporti, ristoranti e supporto locale nella Città Rossa.",
     "exploreVillas": "Esplora le ville",
     "viewServices": "Vedi i servizi",
     "startingFrom": "A partire da",
@@ -110,7 +110,7 @@
     "curatedStaysTitle": "Soggiorni selezionati",
     "curatedStaysDescription": "Ville e appartamenti selezionati per comfort, posizione ed esperienza degli ospiti.",
     "localExperiencesTitle": "Esperienze locali",
-    "localExperiencesDescription": "Attività, trasporti, SPA, ristoranti e servizi personalizzati a Marrakech.",
+    "localExperiencesDescription": "Attività, trasporti, ristoranti e servizi personalizzati a Marrakech.",
     "easyContactTitle": "Contatto facile",
     "easyContactDescription": "WhatsApp, modulo di contatto o una pagina chat dedicata per contattarci facilmente."
   },
@@ -120,11 +120,9 @@
     "activitiesLabel": "Esperienze",
     "activitiesDescription": "Quad, passeggiate in cammello, escursioni nel deserto, tour della città, mongolfiera ed esperienze locali.",
     "swimmingPoolsLabel": "Beach club",
-    "swimmingPoolsDescription": "Piscine private, pool club, pass giornalieri, relax di lusso ed esperienze per famiglie.",
+    "swimmingPoolsDescription": "Scopri i beach club di Marrakech con pass giornalieri, cabane private e proposte per famiglie.",
     "transportationLabel": "Trasporti",
     "transportationDescription": "Auto private, veicoli di lusso, van e trasferimenti di gruppo con autisti affidabili.",
-    "spaLabel": "SPA",
-    "spaDescription": "Hammam, massaggi, bellezza e benessere.",
     "restaurantsLabel": "Ristoranti e rooftop",
     "restaurantsDescription": "Ristoranti marocchini e internazionali selezionati per serate memorabili.",
     "viewAll": "Vedi tutto",
@@ -192,7 +190,7 @@
   "contactPage": {
     "eyebrow": "Contatti",
     "title": "Dicci di cosa hai bisogno.",
-    "description": "Richiedi una villa, attività, transfer, SPA, ristorante o un programma completo a Marrakech.",
+    "description": "Richiedi una villa, attività, transfer, ristorante o un programma completo a Marrakech.",
     "otherOptions": "Altre opzioni di contatto",
     "whatsapp": "WhatsApp",
     "emailLabel": "E-mail",
@@ -272,7 +270,7 @@
   "servicesPage": {
     "eyebrow": "Servizi",
     "title": "Tutto ciò che serve per il tuo soggiorno a Marrakech.",
-    "description": "Scopri ville, trasporti, attività, piscine, ristoranti e opzioni benessere.",
+    "description": "Scopri ville, trasporti, attività, beach club, ristoranti e opzioni benessere.",
     "viewOptions": "Visualizza le opzioni",
     "categories": {
       "villa": {
@@ -285,7 +283,7 @@
       },
       "swimmingpool": {
         "label": "Beach club",
-        "description": "Accesso alle piscine e giornate di relax in strutture selezionate a Marrakech."
+        "description": "Trascorri la giornata in uno dei beach club che abbiamo selezionato a Marrakech."
       },
       "activity": {
         "label": "Esperienze",
@@ -294,10 +292,6 @@
       "restaurant": {
         "label": "Ristoranti e rooftop",
         "description": "Ristoranti, rooftop e opzioni gastronomiche per momenti e preferenze differenti."
-      },
-      "spa": {
-        "label": "Spa",
-        "description": "Hammam, massaggi e trattamenti benessere a Marrakech."
       }
     }
   },
@@ -315,7 +309,7 @@
     "storyEyebrow": "Chi siamo",
     "storyTitle": "Più di una lista di luoghi. Un modo affidabile per entrare a Marrakech.",
     "storyParagraph1": "Marrakech offre una straordinaria varietà di luoghi, persone ed esperienze. Può però essere difficile capire quali opzioni siano davvero adatte, affidabili o meritevoli. Moorish Concierge nasce per rendere queste scelte più semplici.",
-    "storyParagraph2": "Il servizio riunisce soggiorni privati, trasporti, ristoranti, piscine, attività, escursioni, benessere e vita notturna in un’esperienza organizzata con attenzione. Gli ospiti possono richiedere un singolo servizio oppure ricevere assistenza per pianificare più parti del soggiorno.",
+    "storyParagraph2": "Il servizio riunisce soggiorni privati, trasporti, ristoranti, beach club, attività, escursioni, benessere e vita notturna in un’esperienza organizzata con attenzione. Gli ospiti possono richiedere un singolo servizio oppure ricevere assistenza per pianificare più parti del soggiorno.",
     "storyParagraph3": "L’obiettivo non è offrire il catalogo più grande possibile. È fornire consigli chiari, assistenza affidabile e opzioni realmente adatte al numero di persone, al budget, agli interessi e allo stile di ogni ospite.",
     "servicesEyebrow": "Cosa organizziamo",
     "servicesTitle": "Gli elementi essenziali di un soggiorno a Marrakech, gestiti con cura.",
@@ -334,7 +328,7 @@
         "description": "Deserto, visite culturali, attività all’aperto ed esperienze nei dintorni di Marrakech."
       },
       "pools": {
-        "title": "Piscine",
+        "title": "Beach club",
         "description": "Luoghi selezionati per giornate di relax, pranzi e momenti tranquilli."
       },
       "dining": {
@@ -344,10 +338,6 @@
       "nightlife": {
         "title": "Vita notturna",
         "description": "Lounge, club e consigli per la sera, con assistenza per le prenotazioni."
-      },
-      "wellness": {
-        "title": "Benessere",
-        "description": "Spa, hammam, massaggi e trattamenti rilassanti in strutture affidabili."
       },
       "concierge": {
         "title": "Assistenza concierge",
@@ -391,7 +381,7 @@
       "service": {
         "title": "1. Natura del servizio",
         "paragraphs": [
-          "Moorish Concierge fornisce informazioni turistiche, consigli, assistenza e servizi di coordinamento a Marrakech. In base alla richiesta, possiamo aiutare i viaggiatori a individuare e contattare strutture ricettive, autisti, ristoranti, spa, organizzatori di attività e altri partner.",
+          "Moorish Concierge fornisce informazioni turistiche, consigli, assistenza e servizi di coordinamento a Marrakech. In base alla richiesta, possiamo aiutare i viaggiatori a individuare e contattare strutture ricettive, autisti, ristoranti, organizzatori di attività e altri partner.",
           "Salvo diversa indicazione espressa per iscritto, Moorish Concierge non possiede né gestisce direttamente le proprietà, i veicoli, i ristoranti o le attività presentati sulla piattaforma."
         ]
       },
